@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Chrome.uss"/>
+    <ui:VisualElement name="window" style="width: 345px; height: 225px;">
+        <ui:VisualElement name="titlebar"><ui:Label name="title"/><ui:Button name="close" text="×"/></ui:VisualElement>
+        <ui:VisualElement name="arena" style="flex-grow: 1; background-color: rgb(0,100,100); overflow: hidden;">
+            <ui:Button name="confirm" text="[ CONFIRM ]" style="position: absolute; left: 30%; top: 40%; width: 55px; height: 15px; border-width: 1px; min-width: 0; min-height: 0; padding: 0; font-size: 9px; margin: 0;"/>
+            <ui:VisualElement name="dialog" style="display: none; align-self: center; margin-top: 30px; padding: 10px; background-color: silver; border-width: 2px; border-color: white gray gray white;">
+                <ui:Label name="password"/><ui:Button name="ok" text="OK"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3b6c5d599c624146a8354ae403f3869, type: 3}
+  m_Name: BudgetUpdate
+  m_EditorClassIdentifier: 
+  availableAtStart: 0
+  attachmentPrefab: {fileID: 0}
+  additionalAttachments: []
+  senderName: The Finance Department
+  senderEmail: 
+  subject: Cost optimization
+  bodyText: 'Dear Employee,
+
+    
+
+    Due to the Director''s unexpected purchase
+    of a massage chair, the company budget has been significantly reduced.
+
+    
+
+    The
+    maximum allowed purchase cost has been lowered from 50,000 to 25,000 RUB.
+
+    
+
+    The
+    new regulations are effective immediately.
+
+    
+
+    We thank you for your
+    understanding. (And for paying for the Director''s comfort out of your own project
+    budgets).
+
+    
+
+    Best regards,
+
+    The Finance Department'
+  senderIcon: {fileID: 0}
+  attachmentIcon: {fileID: 0}

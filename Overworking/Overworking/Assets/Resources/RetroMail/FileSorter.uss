@@ -1,0 +1,10 @@
+#window.sorter { width: 530px; height: 320px; font-size: 14px; overflow: hidden; }
+.sort-body { flex-grow: 1; min-height: 0; }
+#notice, #rules { white-space: normal; margin: 2px 5px; }
+#files, #folders { flex-direction: row; flex-wrap: wrap; align-content: flex-start; padding: 1px 3px; }
+#files { height: 68px; flex-shrink: 0; background-color: rgb(232,232,223); }
+.file-card, .sort-folder { width: 32%; height: 31px; margin: 1px; border-width: 1px; border-color: white gray gray white; -unity-text-align: middle-center; white-space: normal; font-size: 12px; }
+.file-card { background-color: white; }
+.sort-folder { background-color: rgb(230,198,117); }
+#status { padding: 4px; border-width: 1px; border-color: gray white white gray; }
+#ghost { position: absolute; display: none; padding: 3px; background-color: navy; color: white; }

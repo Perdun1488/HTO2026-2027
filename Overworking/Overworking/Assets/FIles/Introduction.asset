@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3b6c5d599c624146a8354ae403f3869, type: 3}
+  m_Name: Introduction
+  m_EditorClassIdentifier: 
+  availableAtStart: 1
+  attachmentPrefab: {fileID: 2179055162631485075, guid: edd67ac35830b22478cfe3712ec2c6a1, type: 3}
+  senderName: Playtest Team
+  senderEmail: 
+  subject: Welcome to playtest!
+  bodyText: "Welcome to playtest!\r\n\r\nThank you for agreeing to test our new experimental
+    operating system, \"CoolOS 98: Turbo Edition\". Your contribution to the project
+    is invaluable, and we promise not to use your data to train neural networks (just
+    kidding... probably).\r\n\r\nPlease pay attention to a few important points during
+    testing:\r\n\r\n1. NO INTERNET ACCESS\r\nWe have disabled access to the external
+    network so that you won\u2019t be distracted by YouTube. If you notice that the
+    RAM has disappeared from your computer, don\u2019t panic. It\u2019s just Sam
+    Altman.\r\n\r\n2. BROKEN UI\r\nIf you see windows overlapping, fonts floating,
+    and buttons becoming oval like eggs - do not submit a bug report. You just downloaded
+    a pirated version of our OS from torrents. The original version costs $79.99,
+    but we don't have a license to sell it, so we just pretend it's intentional.
+    By the way, try dragging the \"Mail\" window - if it jitters, you're doing it
+    right.\r\n\r\n3. STRANGE SOUNDS AND SHADOWS\r\nIf you hear footsteps behind you
+    but no one is in the room - that's just our optimized audio engine. If you see
+    your character starting to spin their head 360 degrees without your input - it's
+    a feature, not a bug. We use it to test your stress resistance before release.\r\n\r\nEnjoy
+    your testing! Remember: we are watching you. Always.\r\n\r\nBest regards,\r\nThe
+    Development Team (and Sam Altman, who is secretly sitting in the console)"
+  senderIcon: {fileID: 21300000, guid: 2b9bf8ec5d54fe249ac9e20979ccd42c, type: 3}
+  attachmentIcon: {fileID: 21300000, guid: d4333c3943f4a11439fd8a22fc31142e, type: 3}

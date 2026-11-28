@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Chrome.uss"/><Style src="FileSorter.uss"/>
+    <ui:VisualElement name="window" class="sorter">
+        <ui:VisualElement name="titlebar"><ui:Label name="title"/><ui:Button name="close" text="×"/></ui:VisualElement>
+        <ui:VisualElement class="sort-body">
+            <ui:Label name="notice"/><ui:Label name="rules"/>
+            <ui:VisualElement name="files"/><ui:VisualElement name="folders"/>
+        </ui:VisualElement>
+        <ui:Label name="status"/>
+        <ui:Label name="ghost"/>
+    </ui:VisualElement>
+</ui:UXML>

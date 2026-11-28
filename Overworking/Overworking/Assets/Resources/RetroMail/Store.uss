@@ -1,0 +1,19 @@
+#window.store { width: 550px; height: 460px; font-size: 11px; }
+.mast, .notice, .product, .table-head, .footer, #tabs { flex-direction: row; align-items: center; }
+.mast { padding: 7px 5px; justify-content: space-between; }
+.headline { font-size: 19px; -unity-font-style: bold; }
+#balance { background-color: white; border-width: 1px; border-color: gray white white gray; padding: 3px; -unity-text-align: middle-right; -unity-font-style: bold; }
+.notice { margin: 2px; padding: 4px; background-color: #ffffcc; border-width: 1px; border-color: white gray gray white; }
+.warning { background-color: gold; color: black; -unity-font-style: bold; font-size: 16px; padding: 0 5px; margin-right: 5px; }
+.info, #count { flex-grow: 1; min-width: 0; }
+.info Label { white-space: normal; }
+#tabs Button { margin: 3px 0 0 0; padding: 2px 7px; }
+#tabs .selected, .table-head, .product-name, .price { -unity-font-style: bold; }
+.table-head { padding: 2px 5px; border-top-width: 2px; border-top-color: white; }
+.price { width: 57px; }
+.action { width: 61px; margin: 0; }
+#catalog { background-color: white; min-height: 0; flex-grow: 1; }
+.product { min-height: 40px; padding: 3px 5px; border-bottom-width: 1px; border-bottom-color: silver; }
+.store-icon { width: 24px; height: 24px; margin-right: 7px; }
+.terms { padding: 4px; }
+.footer Label { padding: 2px 4px; border-width: 1px; border-color: gray white white gray; }

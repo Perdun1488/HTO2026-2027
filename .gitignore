@@ -1,0 +1,20 @@
+# Unity generated files
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Bb]uild/
+[Bb]uilds/
+[Uu]ser[Ss]ettings/
+
+# IDE files
+.vs/
+.idea/
+*.csproj
+*.sln
+*.user
+*.suo
+
+# OS generated files
+.DS_Store
+Thumbs.db

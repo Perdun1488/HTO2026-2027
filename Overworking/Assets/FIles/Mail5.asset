@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3b6c5d599c624146a8354ae403f3869, type: 3}
+  m_Name: Mail5
+  m_EditorClassIdentifier: 
+  availableAtStart: 0
+  attachmentPrefab: {fileID: 2179055162631485075, guid: b07dd27c69674f43bff8e8cac6945c26, type: 3}
+  additionalAttachments: []
+  senderName: HR Department
+  senderEmail: 
+  subject: ' Employee requests'
+  bodyText: "Greetings, Tester.\r\n\r\nOur automated approval system has crashed.
+    Again. We suspect the hamster unplugged the server to charge its phone. \r\n\r\nDownload
+    RequestManager.exe and process exactly 10 employee requests according to the
+    company regulations (which are written in CompanyRules.txt, assuming you can
+    read).\nBut keep an eye on your inbox. Management likes to change the rules halfway
+    through just to watch us suffer. We wouldn't want you to get fired on your first
+    day, would we? \r\nOnce you are done, send the final Report Code to the HR Department.\r\n\r\nYour
+    payment for this task is up to 1,000 \u20BD. But be warned: for every wrong decision,
+    we will deduct 100 \u20BD. \r\n\r\nThink of it as a very stressful, unpaid internship.
+    We believe in you. (Or at least, we believe in the money we'll save if you fail).\r\n\r\nBest
+    regards,\r\nHR department"
+  senderIcon: {fileID: 0}
+  attachmentIcon: {fileID: 0}

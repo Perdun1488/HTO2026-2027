@@ -1,0 +1,14 @@
+using UnityEngine.UIElements;
+
+public class WindowUI : DesktopToolkitWindow
+{
+    public override void Setup(DesktopManager owner, WindowData data)
+    {
+        Open(owner, "RetroMail/FileWindow", data ? data.windowTitle : "Document");
+        var body = window.Q<Label>("body");
+        body.text = data ? data.windowContent : "";
+        body.selection.isSelectable = true;
+    }
+
+    public void CloseWindow() => Destroy(gameObject);
+}

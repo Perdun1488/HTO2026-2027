@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3b6c5d599c624146a8354ae403f3869, type: 3}
+  m_Name: Mail3
+  m_EditorClassIdentifier: 
+  availableAtStart: 0
+  attachmentPrefab: {fileID: 2179055162631485075, guid: dc201add5dbf4c8ab5facd3b1da26b43, type: 3}
+  additionalAttachments:
+  - {fileID: 2179055162631485075, guid: c7e485bf782743dea1b63a4829e177c9, type: 3}
+  senderName: HR Department
+  senderEmail: 
+  subject: Encrypted Archive
+  bodyText: "Listen, we have a problem. Our sysadmin (the hamster) encrypted the
+    next set of instructions inside a password-protected archive. \r\n\r\nWe attached
+    two files to this email: Console.exe and Secret_Archive.zip. \r\n\r\nDownload
+    both. Open the Console, and use it to brute-force the archive. The password is
+    a 6-digit binary sequence (only 1s and 0s, like 010011). \r\n\r\nYou will need
+    to guess it manually. After each attempt, the system will tell you how many digits
+    are in the correct position (e.g., \"Match: 3\"). You have 8 attempts. If you
+    fail, the archive will generate a new password and you will have to start over.\r\n\r\nOnce
+    you crack it, the archive will reveal the hash, you need to send it back to us.\r\n\r\nGood
+    luck. We believe in your pattern recognition skills."
+  senderIcon: {fileID: 0}
+  attachmentIcon: {fileID: 0}

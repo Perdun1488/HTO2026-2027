@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3b6c5d599c624146a8354ae403f3869, type: 3}
+  m_Name: BudgetUpdate
+  m_EditorClassIdentifier: 
+  availableAtStart: 0
+  senderName: HR Department
+  subject: Оптимизация расходов
+  bodyText: "Уважаемый сотрудник!\n\nВ связи с неожиданным приобретением директором массажного кресла бюджет компании был существенно сокращён.\n\nМаксимальная разрешённая стоимость покупки снижена с 50 000 до 25 000 рублей.\n\nНовый регламент вступает в силу немедленно.\n\nБлагодарим за понимание."

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8ead865ce50e3547bdf49a994a6c652, type: 3}
+  m_Name: File_1
+  m_EditorClassIdentifier: 
+  windowTitle: "\u0411\u043B\u043E\u043A\u043D\u043E\u0442"
+  windowContent: "\u0442\u0435\u0441\u0442\u043E\u0432\u044B\u0439 \u0442\u0435\u043A\u0441\u0442,
+    \u0431\u043B\u0430 \u0431\u043B\u0430 \u0431\u043B\u0430..."
+  windowImage: {fileID: 21300000, guid: c115023c6a2060d4da6a7684bd40c5c0, type: 3}

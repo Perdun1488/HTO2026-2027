@@ -1,0 +1,77 @@
+using System;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public class AppStoreWindow : DesktopToolkitWindow
+{
+    [Serializable]
+    private class Product
+    {
+        public GameObject shortcut;
+        public int price;
+        public string category, description;
+        public bool consumesRam;
+    }
+
+    [SerializeField] private Product[] products;
+    private string filter = "All";
+
+    public override void Setup(DesktopManager owner, WindowData data)
+    {
+        Open(owner, "RetroMail/AppStore", "Software Store", 2f / 3f);
+        foreach (string tab in new[] { "All", "Security", "Utilities", "Purchased" })
+        {
+            var button = new Button(() => { filter = tab; Refresh(); }) { text = tab };
+            window.Q("tabs").Add(button);
+        }
+        owner.BalanceChanged += Refresh;
+        owner.IconsChanged += Refresh;
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        window.Q<Label>("balance").text = $"{desktop.Balance:#,0} ₽";
+        foreach (Button tab in window.Q("tabs").Children())
+            tab.EnableInClassList("selected", tab.text == filter);
+        var catalog = window.Q<ScrollView>("catalog");
+        catalog.Clear();
+        foreach (var product in products)
+        {
+            bool installed = desktop.HasIcon(product.shortcut);
+            if (filter != "All" && filter != product.category && !(filter == "Purchased" && installed)) continue;
+            var row = new VisualElement();
+            row.AddToClassList("product");
+            var icon = new Image { sprite = product.shortcut.GetComponent<UnityEngine.UI.Image>().sprite };
+            icon.AddToClassList("store-icon");
+            row.Add(icon);
+            var info = new VisualElement();
+            info.AddToClassList("info");
+            var nameLabel = new Label(product.shortcut.name);
+            nameLabel.AddToClassList("product-name");
+            info.Add(nameLabel);
+            info.Add(new Label(product.description));
+            row.Add(info);
+            var price = new Label(product.price == 0 ? "FREE" : $"{product.price:#,0} ₽");
+            price.AddToClassList("price");
+            row.Add(price);
+            var action = new Button(() => desktop.TryInstall(product.shortcut, product.price, product.consumesRam));
+            action.text = installed ? "Installed" : product.price == 0 ? "Install" : "Buy...";
+            action.AddToClassList("action");
+            action.SetEnabled(!installed && desktop.Balance >= product.price);
+            row.Add(action);
+            catalog.Add(row);
+        }
+        window.Q<Label>("count").text = $"{catalog.childCount} application(s) available.";
+    }
+
+    protected override void OnDestroy()
+    {
+        if (desktop)
+        {
+            desktop.BalanceChanged -= Refresh;
+            desktop.IconsChanged -= Refresh;
+        }
+        base.OnDestroy();
+    }
+}

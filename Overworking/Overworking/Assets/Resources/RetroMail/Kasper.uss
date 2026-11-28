@@ -1,0 +1,19 @@
+#window.kasper { width: 424px; height: 390px; font-size: 12px; }
+.brand { flex-direction: row; align-items: center; background-color: #00594e; color: white; padding: 6px 12px; flex-shrink: 0; }
+.shield { background-image: url("../../Pictures/Store-Kasper.png"); -unity-background-scale-mode: scale-to-fit; width: 40px; height: 40px; margin-right: 10px; }
+.wordmark { font-size: 21px; -unity-font-style: bold; }
+.edition { font-size: 10px; }
+#content { flex-grow: 1; min-height: 0; }
+.group { margin: 5px 3px 0 3px; padding: 4px 7px; border-width: 1px; border-color: gray white white gray; flex-shrink: 0; }
+.legend { -unity-font-style: bold; margin-bottom: 3px; }
+.pair, .foot { flex-direction: row; justify-content: space-between; align-items: center; }
+.healthy { color: #006500; -unity-font-style: bold; }
+.danger { color: #a40000; }
+.track, .terminal, .foot { border-width: 1px; border-color: gray white white gray; }
+.track { height: 14px; padding: 2px; background-color: #eee; }
+#fill { height: 100%; background-color: #000080; }
+.terminal { height: 68px; margin-top: 2px; padding: 3px; background-color: white; }
+#log { white-space: normal; font-size: 11px; color: #102b35; }
+.actions { flex-direction: row; justify-content: center; margin-top: 3px; }
+.foot { margin: 3px; padding: 2px 4px; min-height: 21px; flex-shrink: 0; }
+#status { flex-grow: 1; font-size: 11px; }

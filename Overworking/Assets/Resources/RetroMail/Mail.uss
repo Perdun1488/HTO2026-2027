@@ -1,0 +1,25 @@
+#window.mail { width: 550px; height: 300px; padding: 1px; font-size: 13px; }
+.workspace, #inbox, .byline { flex-direction: row; }
+.workspace, #inbox, .reading, .identity { flex-grow: 1; min-width: 0; min-height: 0; }
+.rail { width: 28px; flex-shrink: 0; padding-right: 1px; border-right-width: 1px; border-right-color: gray; }
+.rail Button, .rail #inboxTab, .rail #composeTab { margin: 1px 0; padding: 0; height: 24px; }
+.rail Button.selected { background-color: navy; color: white; }
+#mailbox { width: 33%; min-width: 0; padding: 3px; background-color: rgb(172,177,181); border-right-width: 2px; border-right-color: gray; }
+.folder-name, .letter-head, .mail-card { border-width: 1px; border-color: white rgb(67,70,72) rgb(67,70,72) white; }
+.folder-name { padding: 3px 5px; background-color: silver; }
+#messages { height: auto; min-height: 0; flex-grow: 1; flex-shrink: 1; }
+.mail-card { margin: 2px 0 0 0; padding: 3px; flex-direction: row; height: 38px; align-items: center; background-color: rgb(193,197,200); }
+.mail-card.current { background-color: rgb(211,216,220); border-color: gray white white gray; }
+.identity Label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; -unity-text-align: middle-left; }
+.row-subject, #subject { -unity-font-style: bold; }
+.avatar { width: 24px; height: 24px; margin-right: 5px; flex-shrink: 0; background-color: rgb(22,23,24); color: white; -unity-text-align: middle-center; }
+.letter-head { padding: 5px; background-color: rgb(177,181,184); }
+#subject { white-space: normal; margin-bottom: 4px; }
+#address { font-size: 11px; }
+#reader { background-color: rgb(197,201,204); padding: 7px; }
+#compose { min-width: 0; }
+.mail-card .identity { justify-content: center; height: 30px; }
+.mail-card .identity Label {
+    margin: 0; padding: 0; height: 15px; min-height: 15px;
+    flex-grow: 0; flex-shrink: 0; font-size: 12px;
+}

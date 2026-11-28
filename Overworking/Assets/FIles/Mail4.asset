@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3b6c5d599c624146a8354ae403f3869, type: 3}
+  m_Name: Mail4
+  m_EditorClassIdentifier: 
+  availableAtStart: 0
+  attachmentPrefab: {fileID: 2179055162631485075, guid: b6aae1bdcb5847169bfe1c2f84fef664, type: 3}
+  additionalAttachments: []
+  senderName: HR Department
+  senderEmail: 
+  subject: '"Smart" Intern'
+  bodyText: 'Our intern tried to "optimize" the server and accidentally mixed up
+    all the files. We need you to sort them before the boss notices.
+
+    
+
+    We
+    attached FileSorter.exe. Open it, and drag the files into the correct folders
+    (Documents, Images, Audio).
+
+    
+
+    Be careful, some file names are... unusual.
+    Once you sort them all, the system will generate a confirmation code. Send it
+    to HR.'
+  senderIcon: {fileID: 0}
+  attachmentIcon: {fileID: 0}

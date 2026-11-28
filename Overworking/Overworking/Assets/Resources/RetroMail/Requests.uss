@@ -1,0 +1,13 @@
+#window.requests { width: 500px; height: 350px; font-size: 14px; }
+.request-scroll { flex-grow: 1; min-height: 0; }
+#number, #progress { padding: 4px; }
+.request-form, #rules, #report { background-color: rgb(250,249,237); border-width: 1px; border-color: gray white white gray; padding: 6px; margin: 2px 4px; }
+.request-form Label, #budget, #rules, #feedback, #report { white-space: normal; }
+#kind { -unity-font-style: bold; color: navy; }
+#budget { background-color: rgb(255,235,171); padding: 4px; }
+.actions { flex-direction: row; }
+.actions Button { flex-grow: 1; }
+#approve { color: rgb(0,83,44); }
+#reject { color: rgb(130,27,17); }
+#feedback { margin: 2px 4px; }
+#progress { border-width: 1px; border-color: gray white white gray; }

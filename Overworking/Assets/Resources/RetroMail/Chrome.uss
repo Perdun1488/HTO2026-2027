@@ -1,0 +1,33 @@
+#window {
+    position: absolute; width: 460px; height: 320px; max-width: 100%; max-height: 100%;
+    background-color: rgb(192,192,192); color: black; font-size: 16px;
+    padding: 3px; border-width: 2px; border-top-color: white; border-left-color: white;
+    border-right-color: black; border-bottom-color: black;
+}
+#titlebar, .row { flex-direction: row; align-items: center; }
+#titlebar {
+    height: 24px; flex-shrink: 0; background-color: rgb(0,0,128);
+    padding-left: 5px; padding-right: 3px;
+}
+#close {
+    width: 18px; min-width: 18px; height: 18px; min-height: 18px;
+    flex-shrink: 0; margin: 0; padding: 0;
+    font-size: 13px; -unity-font-style: bold; -unity-text-align: middle-center;
+}
+.row { height: 28px; flex-shrink: 0; margin-top: 2px; }
+#inboxTab, #composeTab {
+    height: 22px; margin: 0 2px; padding: 0 8px; -unity-text-align: middle-center;
+}
+#title { color: white; -unity-font-style: bold; flex-grow: 1; }
+Button { background-color: rgb(192,192,192); color: black; border-radius: 0;
+    border-width: 2px; border-top-color: white; border-left-color: white;
+    border-right-color: rgb(64,64,64); border-bottom-color: rgb(64,64,64); }
+Button:active, Button.selected { border-top-color: rgb(64,64,64); border-left-color: rgb(64,64,64); border-bottom-color: white; border-right-color: white; }
+.page { min-height: 0; flex-shrink: 1; flex-grow: 1; padding: 5px; }
+#messages { height: 86px; flex-shrink: 0; }
+#reader { min-height: 0; flex-shrink: 1; flex-grow: 1; padding: 6px; background-color: white; }
+#body, #status { white-space: normal; }
+#subject { -unity-font-style: bold; }
+#message { flex-grow: 1; }
+#message .unity-text-input { -unity-text-align: upper-left; white-space: normal; }
+#send, #download { align-self: flex-start; }

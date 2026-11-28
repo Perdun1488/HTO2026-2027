@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Chrome.uss"/>
+    <ui:VisualElement name="window" style="width: 370px; height: 240px;">
+        <ui:VisualElement name="titlebar">
+            <ui:Label name="title" text="Document"/>
+            <ui:Button name="close" text="×"/>
+        </ui:VisualElement>
+        <ui:ScrollView name="reader" style="margin-top: 3px; padding-left: 8px; padding-right: 8px;">
+            <ui:Label name="body"/>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

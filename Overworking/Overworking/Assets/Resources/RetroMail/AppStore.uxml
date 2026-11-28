@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Chrome.uss"/><Style src="Store.uss"/>
+    <ui:VisualElement name="window" class="store">
+        <ui:VisualElement name="titlebar"><ui:Label name="title" text="Software Store"/><ui:Button name="close" text="×"/></ui:VisualElement>
+        <ui:VisualElement class="mast"><ui:VisualElement class="intro"><ui:Label class="headline" text="Software Store"/><ui:Label text="Your trusted source for PC software."/></ui:VisualElement>
+            <ui:VisualElement><ui:Label text="Account balance:"/><ui:Label name="balance"/></ui:VisualElement></ui:VisualElement>
+        <ui:VisualElement class="notice"><ui:Label class="warning" text="!"/><ui:VisualElement class="info"><ui:Label class="product-name" text="Security notice"/><ui:Label text="Your computer may be at risk. We recommend installing antivirus software."/></ui:VisualElement></ui:VisualElement>
+        <ui:VisualElement name="tabs"/>
+        <ui:VisualElement class="table-head"><ui:Label class="info" text="Application"/><ui:Label class="price" text="Price"/><ui:Label class="action" text="Action"/></ui:VisualElement>
+        <ui:ScrollView name="catalog"/>
+        <ui:Label class="terms" text="All sales are final. No refunds."/>
+        <ui:VisualElement class="footer"><ui:Label name="count"/><ui:Label text="Connected"/><ui:Label text="v1.04"/></ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
