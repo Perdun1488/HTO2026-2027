@@ -45,7 +45,7 @@ public sealed class KasperWindow : DesktopToolkitWindow
         lastBalance = desktop.Balance;
         lastStatus = session.Status;
         bool licensed = session.Remaining > 0;
-        license.text = licensed ? GameText.Format("Registered ({0}/5)", session.Remaining) : "Not registered";
+        license.text = licensed ? GameText.Format("Registered ({0}/5)", session.Remaining) : GameText.Get("Not registered");
         license.EnableInClassList("danger", !licensed);
         system.text = session.ActiveCount > 0 ? GameText.Get("At risk") : GameText.Get("Protected");
         system.EnableInClassList("danger", session.ActiveCount > 0);
@@ -55,7 +55,7 @@ public sealed class KasperWindow : DesktopToolkitWindow
         threats.text = GameText.Format("Threats found: {0}", session.FoundCount);
         log.text = session.Log;
         status.text = session.Status;
-        scan.text = wait > 0 && !session.Scanning ? GameText.Format("Start scan ({0}s)", wait) : "Start scan";
+        scan.text = wait > 0 && !session.Scanning ? GameText.Format("Start scan ({0}s)", wait) : GameText.Get("Start scan");
         scan.SetEnabled(!session.Scanning && wait == 0);
         remove.SetEnabled(session.CanRemove);
         buy.style.display = licensed ? DisplayStyle.None : DisplayStyle.Flex;

@@ -71,10 +71,11 @@ public class MailManager : MonoBehaviour
     {
         if (data == null) return;
 
+        var display = data.DisplayVersion;
         // Populate the text fields.
-        readSenderText.text = $"{data.senderName} {data.senderEmail}";
-        readSubjectText.text = data.subject;
-        readBodyText.text = data.bodyText;
+        readSenderText.text = $"{display.senderName} {display.senderEmail}";
+        readSubjectText.text = display.subject;
+        readBodyText.text = display.bodyText;
 
         // Check that the scene contains the image object.
         if (attachmentImageUI != null)

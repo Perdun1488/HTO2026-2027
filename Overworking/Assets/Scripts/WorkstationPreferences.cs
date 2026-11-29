@@ -40,6 +40,7 @@ public sealed class WorkstationPreferences
     {
         PlayerPrefs.SetString(Key, JsonUtility.ToJson(this));
         PlayerPrefs.SetString(LanguageKey, russian ? "ru" : "en");
+        GameText.Russian = russian;
         PlayerPrefs.Save();
         Apply();
     }
@@ -75,6 +76,7 @@ public sealed class WorkstationPreferences
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Initialize()
     {
+        GameText.Russian = PlayerPrefs.GetString(LanguageKey, "en") == "ru";
         LookScale = VerticalDirection = 1f;
         SceneManager.sceneLoaded -= OnSceneLoaded;
         SceneManager.sceneLoaded += OnSceneLoaded;

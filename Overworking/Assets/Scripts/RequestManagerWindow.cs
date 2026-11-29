@@ -29,8 +29,8 @@ public class RequestManagerWindow : DesktopToolkitWindow
             item.Type == RequestSession.Kind.Leave ? GameText.Get("Leave") : GameText.Get("Reimbursement");
         window.Q<Label>("number").text = GameText.Format("Request #{0:000}   ·   {1}/{2}", shownIndex+1, shownIndex+1, session.Total);
         window.Q<Label>("kind").text = title;
-        window.Q<Label>("employee").text = item.Employee + "   /   " + item.Department;
-        window.Q<Label>("detail").text = item.Description;
+        window.Q<Label>("employee").text = GameText.Get(item.Employee) + "   /   " + GameText.Get(item.Department);
+        window.Q<Label>("detail").text = GameText.Get(item.Description);
         window.Q<Label>("amount").text = item.Type == RequestSession.Kind.Leave ?
             GameText.Format("Duration: {0} days", item.Amount) : GameText.Format("Amount: {0:N0} ₽", item.Amount);
         window.Q<Label>("progress").text = GameText.Format("Processed: {0}/{1}     Errors: {2}", session.Processed, session.Total, session.Errors);

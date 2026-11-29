@@ -481,6 +481,7 @@ MonoBehaviour:
   newGame: {fileID: 107860787239527538}
   openSettings: {fileID: 4348216556493905231}
   exit: {fileID: 4411500557725745815}
+  monitorScreen: {fileID: 0}
   settingsFlight: {fileID: 7400000, guid: 94ff139324615564ba871b230aa576bf, type: 2}
   settingsView: {fileID: 0}
   flightProgress: 0
@@ -591,7 +592,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4170194261105074763}
-  m_LocalRotation: {x: 0, y: 0, z: -0.022687333, w: 0.9997426}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -599,7 +600,7 @@ RectTransform:
   - {fileID: 2161196627013346262}
   - {fileID: 4679236951902478117}
   m_Father: {fileID: 5959584759723322205}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -2.6}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -175}
@@ -1073,7 +1074,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7489076976127081841}
-  m_LocalRotation: {x: 0, y: 0, z: -0.013089595, w: 0.99991435}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1081,7 +1082,7 @@ RectTransform:
   - {fileID: 1309649953241172848}
   - {fileID: 307022507147924586}
   m_Father: {fileID: 5959584759723322205}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -1.5}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -45}
@@ -1236,7 +1237,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8817933854401698356}
-  m_LocalRotation: {x: 0, y: 0, z: -0.004363309, w: 0.99999046}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1244,7 +1245,7 @@ RectTransform:
   - {fileID: 6278726947667622629}
   - {fileID: 4993214714220296042}
   m_Father: {fileID: 5959584759723322205}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -0.5}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 86}

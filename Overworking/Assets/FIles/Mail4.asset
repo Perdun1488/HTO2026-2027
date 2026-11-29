@@ -15,6 +15,7 @@ MonoBehaviour:
   availableAtStart: 0
   attachmentPrefab: {fileID: 2179055162631485075, guid: b6aae1bdcb5847169bfe1c2f84fef664, type: 3}
   additionalAttachments: []
+  russianVersion: {fileID: 11400000, guid: d57e353b12cc4c89bbdbdb8066e259f1, type: 2}
   senderName: HR Department
   senderEmail: 
   subject: '"Smart" Intern'

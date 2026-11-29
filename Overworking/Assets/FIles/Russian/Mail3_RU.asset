@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3b6c5d599c624146a8354ae403f3869, type: 3}
+  m_Name: Mail3_RU
+  m_EditorClassIdentifier: 
+  senderName: "Отдел кадров"
+  subject: "Зашифрованный архив"
+  bodyText: "У нас проблема. Сисадмин (хомяк) запер следующие инструкции в архиве под паролем.\n\nСкачайте оба вложения: HashCat.exe и Secret_Archive.zip. Запустите HashCat.exe и подберите шесть двоичных цифр. Допустимы только нули и единицы, например 010011.\n\nПосле каждой попытки программа покажет, сколько цифр стоят на своих местах. У вас восемь попыток. Если они закончатся, пароль сменится и придётся начать сначала.\n\nКогда подберёте комбинацию, программа покажет хэш. Пришлите его в отдел кадров.\n\nУдачи! Надеемся, с поиском закономерностей у вас всё в порядке."
+  senderIcon: {fileID: 0}

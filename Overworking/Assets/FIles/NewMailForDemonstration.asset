@@ -15,6 +15,7 @@ MonoBehaviour:
   availableAtStart: 0
   attachmentPrefab: {fileID: 0}
   additionalAttachments: []
+  russianVersion: {fileID: 11400000, guid: 9b01b621f0f24ded9c6b0baaf609c4e4, type: 2}
   senderName: me
   senderEmail: 
   subject: bla

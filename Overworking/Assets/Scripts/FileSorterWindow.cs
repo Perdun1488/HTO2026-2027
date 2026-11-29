@@ -67,7 +67,7 @@ public class FileSorterWindow : DesktopToolkitWindow
         {
             if (session.Assigned[i] >= 0) continue;
             int index = i;
-            var card = new Label(session.Files[i]);
+            var card = new Label(GameText.Get(session.Files[i]));
             card.AddToClassList("file-card");
             files.Add(card);
             card.RegisterCallback<PointerDownEvent>(e => {
@@ -76,7 +76,7 @@ public class FileSorterWindow : DesktopToolkitWindow
                 round = session.Round;
                 pointer = e.pointerId;
                 window.CapturePointer(pointer);
-                ghost.text = session.Files[index];
+                ghost.text = GameText.Get(session.Files[index]);
                 ghost.style.display = DisplayStyle.Flex;
                 PositionGhost(e.position);
             });
@@ -84,7 +84,7 @@ public class FileSorterWindow : DesktopToolkitWindow
         for (int i = 0; i < session.FolderCount; i++)
         {
             int count = System.Array.FindAll(session.Assigned, f => f == i).Length;
-            var folder = new Label(SortingSession.Folders[i] + " (" + count + ")");
+            var folder = new Label(GameText.Get(SortingSession.Folders[i]) + " (" + count + ")");
             folder.AddToClassList("sort-folder");
             folders.Add(folder);
         }

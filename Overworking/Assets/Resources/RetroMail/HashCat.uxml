@@ -6,9 +6,9 @@
         <ui:VisualElement class="terminal">
             <ui:VisualElement class="instructions">
                 <ui:Label class="brand" text="HashCat V0.1"/>
-                <ui:Label text="Find the binary number of combination"/>
+                <ui:Label text="Find the six-digit binary combination"/>
                 <ui:Label text="Use 0 or 1"/>
-                <ui:Label text="Press enter to sumbit"/>
+                <ui:Label text="Press Enter to submit"/>
                 <ui:Label name="remaining" text="Current guesses remaining: 8"/>
             </ui:VisualElement>
             <ui:VisualElement class="board">

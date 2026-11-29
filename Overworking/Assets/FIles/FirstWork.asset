@@ -15,6 +15,7 @@ MonoBehaviour:
   availableAtStart: 1
   attachmentPrefab: {fileID: 2179055162631485075, guid: edd67ac35830b22478cfe3712ec2c6a1, type: 3}
   additionalAttachments: []
+  russianVersion: {fileID: 11400000, guid: 5f6c937bf90d42639ea2327da49ea6df, type: 2}
   senderName: HR Department
   senderEmail: 
   subject: First work!

@@ -28,7 +28,17 @@ public class DesktopManager : MonoBehaviour
     public RequestSession Requests { get; } = new RequestSession();
     [SerializeField] private GameObject storeShortcut;
     public event System.Action BalanceChanged;
-    private void Start() => SpawnIcon(storeShortcut);
+    private void Start()
+    {
+        if (GameText.Russian && desktopArea)
+        {
+            var canvas = desktopArea.GetComponentInParent<Canvas>(true);
+            if (canvas)
+                foreach (var label in canvas.rootCanvas.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true))
+                    label.text = GameText.Get(label.text);
+        }
+        SpawnIcon(storeShortcut);
+    }
 
     public KasperSession Antivirus { get; } = new KasperSession();
     public bool RAM_Eater => Antivirus.HasThreat(KasperSession.RamEater);
@@ -225,8 +235,16 @@ public class DesktopManager : MonoBehaviour
         gridDirty = false;
         lastGridArea = area;
         lastInitialCount = initialCount;
-        const float cellHeight = 148f, taskbarHeight = 42f;
-        int rows = Mathf.Max(1, Mathf.FloorToInt((area.height - taskbarHeight) / cellHeight));
+        const float cellHeight = 148f;
+        // The taskbar occupies the bottom 38 pixels of the 470-pixel wallpaper.
+        float taskbarTop = Mathf.Max(area.yMin, Mathf.Lerp(corners[0].y, corners[2].y, 38f / 470f));
+        float belowCenter = cellHeight * 0.5f;
+        foreach (var shortcut in initialShortcuts)
+            if (shortcut && shortcut.gameObject.activeSelf) belowCenter = Mathf.Max(belowCenter, ShortcutDepth(shortcut));
+        foreach (var shortcut in downloadedShortcuts)
+            if (shortcut) belowCenter = Mathf.Max(belowCenter, ShortcutDepth(shortcut));
+        float firstCenter = area.yMax - cellHeight * 0.5f;
+        int rows = Mathf.Max(1, 1 + Mathf.FloorToInt((firstCenter - taskbarTop - belowCenter - 4f) / cellHeight));
         int columns = Mathf.Max(1, Mathf.CeilToInt((initialCount + downloadedShortcuts.Count) / (float)rows));
         float cellWidth = Mathf.Min(132f, area.width / columns);
         int slot = 0;
@@ -237,6 +255,15 @@ public class DesktopManager : MonoBehaviour
     }
 
     private readonly Dictionary<TMPro.TextMeshProUGUI, string> shortcutNames = new Dictionary<TMPro.TextMeshProUGUI, string>();
+
+    private const float CaptionHeightInEm = 3.2f;
+
+    private static float ShortcutDepth(RectTransform shortcut)
+    {
+        var caption = shortcut.GetComponentInChildren<TMPro.TextMeshProUGUI>(true);
+        float captionHeight = caption ? caption.fontSize * CaptionHeightInEm * Mathf.Abs(caption.rectTransform.lossyScale.y) : 0f;
+        return -shortcut.rect.yMin * Mathf.Abs(shortcut.lossyScale.y) + captionHeight;
+    }
 
     private void PlaceShortcut(RectTransform shortcut, int slot, int rows, Rect area, float width, float height)
     {
@@ -253,9 +280,9 @@ public class DesktopManager : MonoBehaviour
             label.pivot = new Vector2(0.5f, 1);
             label.anchoredPosition = Vector2.zero;
             label.sizeDelta = new Vector2((width - 8f) / Mathf.Abs(label.lossyScale.x),
-                caption.fontSize * 3.2f);
+                caption.fontSize * CaptionHeightInEm);
             if (!shortcutNames.TryGetValue(caption, out string fullName))
-                shortcutNames[caption] = fullName = caption.text;
+                shortcutNames[caption] = fullName = GameText.Get(caption.text);
             string display = fullName;
             float available = label.sizeDelta.x - 2f;
             if (caption.GetPreferredValues(display).x > available)

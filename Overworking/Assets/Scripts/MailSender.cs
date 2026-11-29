@@ -58,7 +58,7 @@ public class MailSender : MonoBehaviour
 
     private void ShowStatus(string message, Color color)
     {
-        statusText.text = message;
+        statusText.text = GameText.Get(message);
         statusText.color = color;
         statusText.gameObject.SetActive(true);
     }

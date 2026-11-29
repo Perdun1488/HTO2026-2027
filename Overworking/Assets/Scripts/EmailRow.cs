@@ -15,6 +15,7 @@ public class EmailRow : MonoBehaviour
     {
         emailData = data;
         manager = mailManager;
+        data = data.DisplayVersion;
 
         senderText.text = data.senderName;
         subjectText.text = data.subject;

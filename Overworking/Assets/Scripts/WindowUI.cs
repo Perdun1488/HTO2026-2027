@@ -6,7 +6,7 @@ public class WindowUI : DesktopToolkitWindow
     {
         Open(owner, "RetroMail/FileWindow", data ? data.windowTitle : "Document");
         var body = window.Q<Label>("body");
-        body.text = data ? data.windowContent : "";
+        body.text = data ? GameText.Get(data.windowContent) : "";
         body.selection.isSelectable = true;
     }
 

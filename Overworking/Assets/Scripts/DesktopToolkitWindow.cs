@@ -29,6 +29,15 @@ public abstract class DesktopToolkitWindow : MonoBehaviour
         window.style.left = 24;
         window.style.top = 24;
         window.Q<Label>("title").text = title;
+        if (GameText.Russian)
+        {
+            window.Query<Label>().ForEach(label => label.text = GameText.Get(label.text));
+            window.Query<Button>().ForEach(button => button.text = GameText.Get(button.text));
+            window.Query<VisualElement>().ForEach(element =>
+            {
+                if (!string.IsNullOrEmpty(element.tooltip)) element.tooltip = GameText.Get(element.tooltip);
+            });
+        }
         window.Q<Button>("close").clicked += () => Destroy(gameObject);
         window.RegisterCallback<PointerDownEvent>(e => transform.SetAsLastSibling(), TrickleDown.TrickleDown);
         var bar = window.Q("titlebar");

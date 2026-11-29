@@ -16,13 +16,14 @@ MonoBehaviour:
   attachmentPrefab: {fileID: 2179055162631485075, guid: dc201add5dbf4c8ab5facd3b1da26b43, type: 3}
   additionalAttachments:
   - {fileID: 2179055162631485075, guid: c7e485bf782743dea1b63a4829e177c9, type: 3}
+  russianVersion: {fileID: 11400000, guid: 2d3e66b486e944ebb600cc6b154c6538, type: 2}
   senderName: HR Department
   senderEmail: 
   subject: Encrypted Archive
   bodyText: "Listen, we have a problem. Our sysadmin (the hamster) encrypted the
     next set of instructions inside a password-protected archive. \r\n\r\nWe attached
-    two files to this email: Console.exe and Secret_Archive.zip. \r\n\r\nDownload
-    both. Open the Console, and use it to brute-force the archive. The password is
+    two files to this email: HashCat.exe and Secret_Archive.zip. \r\n\r\nDownload
+    both. Open HashCat, and use it to brute-force the archive. The password is
     a 6-digit binary sequence (only 1s and 0s, like 010011). \r\n\r\nYou will need
     to guess it manually. After each attempt, the system will tell you how many digits
     are in the correct position (e.g., \"Match: 3\"). You have 8 attempts. If you

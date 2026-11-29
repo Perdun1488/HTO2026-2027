@@ -15,6 +15,7 @@ MonoBehaviour:
   availableAtStart: 0
   attachmentPrefab: {fileID: 2179055162631485075, guid: a03c4ece3b6c4dae9d0d36758d496e93, type: 3}
   additionalAttachments: []
+  russianVersion: {fileID: 11400000, guid: 179935ecf3984867a89e1c0bfd041512, type: 2}
   senderName: HR Department
   senderEmail: 
   subject: UI Bug

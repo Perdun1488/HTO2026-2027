@@ -1,11 +1,12 @@
-#window.password-window { width: 258px; height: 108px; }
+#window.password-window { width: 258px; height: auto; }
 .prompt { margin: 4px 5px 0 5px; }
+.password-window #result { min-height: 20px; white-space: normal; margin-bottom: 3px; }
 .error { color: rgb(145,0,0); margin-left: 5px; font-size: 13px; }
 #window.console-window { width: 460px; height: 295px; }
 .terminal { flex-grow: 1; flex-direction: row; background-color: rgb(16,23,21); color: rgb(191,225,204); padding: 8px;
     -unity-font-definition: url("/Assets/TextMesh Pro/Resources/Fonts & Materials/Perfect DOS VGA 437.ttf"); }
 .instructions { width: 40%; padding-right: 8px; }
-.instructions Label { white-space: normal; margin-bottom: 7px; }
+.instructions Label { white-space: normal; font-size: 14px; margin-bottom: 3px; }
 .brand { color: white; }
 .board { flex-grow: 1; flex-basis: 0; min-width: 0; border-width: 1px; border-color: rgb(135,158,143); padding: 5px; }
 #log { flex-grow: 1; min-height: 0; }

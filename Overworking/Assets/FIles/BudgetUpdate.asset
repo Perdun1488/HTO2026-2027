@@ -15,6 +15,7 @@ MonoBehaviour:
   availableAtStart: 0
   attachmentPrefab: {fileID: 0}
   additionalAttachments: []
+  russianVersion: {fileID: 11400000, guid: e10e7f40936748e98894727dd9051a40, type: 2}
   senderName: The Finance Department
   senderEmail: 
   subject: Cost optimization

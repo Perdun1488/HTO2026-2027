@@ -21,7 +21,7 @@ public class AppStoreWindow : DesktopToolkitWindow
         Open(owner, "RetroMail/AppStore", "Software Store", 2f / 3f);
         foreach (string tab in new[] { "All", "Security", "Utilities", "Purchased" })
         {
-            var button = new Button(() => { filter = tab; Refresh(); }) { text = tab };
+            var button = new Button(() => { filter = tab; Refresh(); }) { text = GameText.Get(tab), userData = tab };
             window.Q("tabs").Add(button);
         }
         owner.BalanceChanged += Refresh;
@@ -31,9 +31,9 @@ public class AppStoreWindow : DesktopToolkitWindow
 
     private void Refresh()
     {
-        window.Q<Label>("balance").text = $"{desktop.Balance:#,0} ₽";
+        window.Q<Label>("balance").text = GameText.Format("{0:N0} ₽", desktop.Balance);
         foreach (Button tab in window.Q("tabs").Children())
-            tab.EnableInClassList("selected", tab.text == filter);
+            tab.EnableInClassList("selected", Equals(tab.userData, filter));
         var catalog = window.Q<ScrollView>("catalog");
         catalog.Clear();
         foreach (var product in products)
@@ -47,12 +47,12 @@ public class AppStoreWindow : DesktopToolkitWindow
             row.Add(icon);
             var info = new VisualElement();
             info.AddToClassList("info");
-            var nameLabel = new Label(product.shortcut.name);
+            var nameLabel = new Label(GameText.Get(product.shortcut.name));
             nameLabel.AddToClassList("product-name");
             info.Add(nameLabel);
-            info.Add(new Label(product.description));
+            info.Add(new Label(GameText.Get(product.description)));
             row.Add(info);
-            var price = new Label(product.price == 0 ? GameText.Get("FREE") : $"{product.price:#,0} ₽");
+            var price = new Label(product.price == 0 ? GameText.Get("Free") : GameText.Format("{0:N0} ₽", product.price));
             price.AddToClassList("price");
             row.Add(price);
             var action = new Button(() => desktop.TryInstall(product.shortcut, product.price, product.consumesRam));

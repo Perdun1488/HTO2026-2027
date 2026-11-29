@@ -15,6 +15,7 @@ MonoBehaviour:
   availableAtStart: 0
   attachmentPrefab: {fileID: 2179055162631485075, guid: b07dd27c69674f43bff8e8cac6945c26, type: 3}
   additionalAttachments: []
+  russianVersion: {fileID: 11400000, guid: df011699c1cc4218a1313c6a10d40a2c, type: 2}
   senderName: HR Department
   senderEmail: 
   subject: ' Employee requests'

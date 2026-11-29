@@ -15,6 +15,7 @@ MonoBehaviour:
   availableAtStart: 1
   attachmentPrefab: {fileID: 0}
   additionalAttachments: []
+  russianVersion: {fileID: 11400000, guid: 4af265831b2d4cac855a685e7ee07de1, type: 2}
   senderName: Playtest Team
   senderEmail: 
   subject: Welcome to playtest!

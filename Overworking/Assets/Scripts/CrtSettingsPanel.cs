@@ -137,7 +137,7 @@ public sealed class CrtSettingsPanel : MonoBehaviour
                 Toggle(384,L("Invert mouse Y","Инверсия мыши по Y"),draft.invert,()=>draft.invert=!draft.invert);
                 break;
             case 3:
-                Choice(305,L("Menu language","Язык меню"),L("English","Русский"),d=>draft.russian=!draft.russian);
+                Choice(305,L("Game language","Язык игры"),L("English","Русский"),d=>draft.russian=!draft.russian);
                 break;
         }
         Footer(267,762,190,L("<  Back","<  Назад"),menu.Back,false);

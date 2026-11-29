@@ -39,11 +39,12 @@ public class ToolkitMail : DesktopToolkitWindow
         if (!mail || !visibleEmails.Add(mail)) return;
         var row = new Button(() => Read(mail)) { userData = mail };
         row.AddToClassList("mail-card");
-        row.Add(Avatar(mail));
+        var display = mail.DisplayVersion;
+        row.Add(Avatar(display));
         var identity = new VisualElement();
         identity.AddToClassList("identity");
-        identity.Add(new Label(mail.senderName));
-        var subject = new Label(Subject(mail));
+        identity.Add(new Label(display.senderName));
+        var subject = new Label(Subject(display));
         subject.AddToClassList("row-subject");
         identity.Add(subject);
         row.Add(identity);
@@ -81,16 +82,17 @@ public class ToolkitMail : DesktopToolkitWindow
     private void Read(EmailData mail)
     {
         selected = mail;
-        window.Q<Label>("sender").text = mail.senderName;
-        window.Q<Label>("address").text = mail.senderEmail;
+        var display = mail.DisplayVersion;
+        window.Q<Label>("sender").text = display.senderName;
+        window.Q<Label>("address").text = display.senderEmail;
         var portrait = window.Q("portrait");
         portrait.Clear();
-        portrait.Add(Avatar(mail));
+        portrait.Add(Avatar(display));
         foreach (var row in window.Q<ScrollView>("messages").Children())
-            row.EnableInClassList("current", row.userData == mail);
+            row.EnableInClassList("current", ReferenceEquals(row.userData, mail));
         window.Q<ScrollView>("reader").scrollOffset = Vector2.zero;
-        window.Q<Label>("subject").text = Subject(mail);
-        window.Q<Label>("body").text = mail.bodyText;
+        window.Q<Label>("subject").text = Subject(display);
+        window.Q<Label>("body").text = display.bodyText;
 
 
         RefreshDownload();
@@ -156,6 +158,7 @@ public class ToolkitMail : DesktopToolkitWindow
             return;
         }
         bool validTo = string.Equals(address, recipient, StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(address, "Отдел кадров", StringComparison.OrdinalIgnoreCase) ||
             string.Equals(address, "HR Department", StringComparison.OrdinalIgnoreCase);
         bool validBody = desktop.IsExpectedReply(message, answer);
         bool accepted = validTo && validBody;

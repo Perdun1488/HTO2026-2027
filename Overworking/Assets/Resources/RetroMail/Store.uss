@@ -11,7 +11,7 @@
 #tabs .selected, .table-head, .product-name, .price { -unity-font-style: bold; }
 .table-head { padding: 2px 5px; border-top-width: 2px; border-top-color: white; }
 .price { width: 57px; }
-.action { width: 61px; margin: 0; }
+.action { width: 90px; margin: 0; }
 #catalog { background-color: white; min-height: 0; flex-grow: 1; }
 .product { min-height: 40px; padding: 3px 5px; border-bottom-width: 1px; border-bottom-color: silver; }
 .store-icon { width: 24px; height: 24px; margin-right: 7px; }
