@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   availableAtStart: 0
   senderName: HR Department
-  subject: Оптимизация расходов
-  bodyText: "Уважаемый сотрудник!\n\nВ связи с неожиданным приобретением директором массажного кресла бюджет компании был существенно сокращён.\n\nМаксимальная разрешённая стоимость покупки снижена с 50 000 до 25 000 рублей.\n\nНовый регламент вступает в силу немедленно.\n\nБлагодарим за понимание."
+  subject: Cost optimization
+  bodyText: "Dear employee,\n\nFollowing the director's unexpected purchase of a massage chair, the company budget has been significantly reduced.\n\nThe purchase limit has been reduced from 50,000 to 25,000 rubles.\n\nThe new rules take effect immediately.\n\nThank you for your understanding."

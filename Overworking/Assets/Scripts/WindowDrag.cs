@@ -59,17 +59,17 @@ public class WindowDrag : MonoBehaviour, IPointerDownHandler, IDragHandler
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        // Всегда поднимаем окно наверх при клике
+        // Bring the window to the front on click.
         transform.SetAsLastSibling();
 
-        // Проверяем, что находится строго под мышкой, перебирая все элементы UI под курсором
+        // Inspect the UI elements under the pointer.
         canDrag = true;
         var results = new System.Collections.Generic.List<RaycastResult>();
         EventSystem.current.RaycastAll(eventData, results);
 
         foreach (var result in results)
         {
-            // Если под мышкой оказалась кнопка или поле ввода — запрещаем тащить
+            // Prevent dragging when the pointer is over a button or input field.
             if (result.gameObject.GetComponent<Button>() != null ||
                 result.gameObject.GetComponent<Toggle>() != null ||
                 result.gameObject.GetComponent<TMP_InputField>() != null ||
@@ -79,7 +79,7 @@ public class WindowDrag : MonoBehaviour, IPointerDownHandler, IDragHandler
                 break;
             }
 
-            // Если мы дошли до нашего окна, значит, под ним ничего кликабельного нет
+            // Reaching the window means no clickable child intercepted the pointer.
             if (result.gameObject == gameObject)
             {
                 break;
@@ -95,7 +95,7 @@ public class WindowDrag : MonoBehaviour, IPointerDownHandler, IDragHandler
             return;
         }
 
-        // Считаем смещение для перетаскивания
+        // Calculate the drag offset.
         Vector3 worldPoint;
         if (RectTransformUtility.ScreenPointToWorldPointInRectangle(
             rectTransform,
@@ -117,7 +117,7 @@ public class WindowDrag : MonoBehaviour, IPointerDownHandler, IDragHandler
             return;
         }
 
-        // Если начали клик на кнопке — не тащим окно
+        // Skip dragging if the click started on a button.
         if (!canDrag) return;
 
         Vector3 worldPoint;

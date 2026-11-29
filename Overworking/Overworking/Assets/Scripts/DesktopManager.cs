@@ -104,7 +104,7 @@ public class DesktopManager : MonoBehaviour
         label.fontSizeMin = 9;
         label.fontSizeMax = 16;
         label.raycastTarget = false;
-        label.text = "<b>Система безопасности</b>\nНа вашем компьютере обнаружен вирус.\nРекомендуется проверка системы.";
+        label.text = "<b>System security</b>\nA virus was detected on your computer.\nRun a system scan.";
         Destroy(alert, 3f);
     }
 

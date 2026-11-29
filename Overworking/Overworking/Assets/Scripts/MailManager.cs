@@ -3,13 +3,13 @@ using TMPro;
 
 public class MailManager : MonoBehaviour
 {
-    [Header("Список писем")]
-    public Transform contentParent; // Объект Content из Scroll View
-    public GameObject emailRowPrefab; // Твой префаб строки
-    public EmailData[] allEmails; // Сюда перетащи все свои EmailData в инспекторе
+    [Header("Message list")]
+    public Transform contentParent; // Scroll view content
+    public GameObject emailRowPrefab; // Message row prefab
+    public EmailData[] allEmails; // Assign email assets in the Inspector.
     public UnityEngine.UI.Image attachmentImageUI;
 
-    [Header("Окно чтения (Справа)")]
+    [Header("Reading pane (right)")]
     public TextMeshProUGUI readSenderText;
     public TextMeshProUGUI readSubjectText;
     public TextMeshProUGUI readBodyText;
@@ -19,18 +19,18 @@ public class MailManager : MonoBehaviour
         GenerateList();
     }
 
-    // Создает список писем
+    // Build the message list.
     private void GenerateList()
     {
-        // 1. Очищаем старый список
+        // 1. Clear the previous list.
         foreach (Transform child in contentParent)
         {
             Destroy(child.gameObject);
         }
 
-        // 2. Задаем стартовую высоту (от верха)
+        // 2. Set the initial offset from the top.
         float currentY = -20f;
-        float spacing = 20f;    // Расстояние между письмами
+        float spacing = 20f;    // Message spacing
 
         foreach (var email in allEmails)
         {
@@ -39,44 +39,44 @@ public class MailManager : MonoBehaviour
 
             RectTransform rowRect = row.GetComponent<RectTransform>();
 
-            // 1. Принудительно ставим Pivot в левый верхний угол самого письма
+            // 1. Set the message pivot to the top left.
             rowRect.pivot = new Vector2(0f, 1f);
 
-            // Вместо anchorMin/Max (0,1) 
-            // Делаем так, чтобы письмо растягивалось по ширине родителя:
-            rowRect.anchorMin = new Vector2(0f, 1f); // Левый верх
-            rowRect.anchorMax = new Vector2(1f, 1f); // Правый верх (растягиваем по X)
+            // Instead of anchoring both ends at (0,1), 
+            // stretch the row across the parent.
+            rowRect.anchorMin = new Vector2(0f, 1f); // Top left
+            rowRect.anchorMax = new Vector2(1f, 1f); // Top right (stretch horizontally)
 
-            // Задаем отступы: слева 5, справа 5, сверху 0
-            rowRect.offsetMin = new Vector2(5f, rowRect.offsetMin.y); // Отступ слева
-            rowRect.offsetMax = new Vector2(-5f, rowRect.offsetMax.y); // Отступ справа
+            // Set margins to 5 on each side and 0 at the top.
+            rowRect.offsetMin = new Vector2(5f, rowRect.offsetMin.y); // Left margin
+            rowRect.offsetMax = new Vector2(-5f, rowRect.offsetMax.y); // Right margin
 
-            // Ставим Pivot в левый верх
+            // Set the pivot to the top left.
             rowRect.pivot = new Vector2(0f, 1f);
 
-            // Задаем позицию по Y (спуск вниз)
+            // Position the row below the previous one.
             rowRect.anchoredPosition = new Vector2(0f, -currentY);
 
-            // 5. Увеличиваем Y для следующего письма
+            // 5. Advance the offset for the next message.
             currentY += spacing;
         }
 
-        // 4. Растягиваем сам Content, чтобы работал скролл
+        // 4. Resize the content to enable scrolling.
         RectTransform contentRect = contentParent.GetComponent<RectTransform>();
         contentRect.sizeDelta = new Vector2(contentRect.sizeDelta.x, currentY);
     }
 
-    // Вызывается из EmailRow.cs, когда игрок кликает на письмо
+    // Called by EmailRow when the player selects a message.
     public void ShowEmailContent(EmailData data)
     {
         if (data == null) return;
 
-        // Заполняем текстовые поля
+        // Populate the text fields.
         readSenderText.text = $"{data.senderName} {data.senderEmail}";
         readSubjectText.text = data.subject;
         readBodyText.text = data.bodyText;
 
-        // Проверяем, существует ли вообще объект картинки на сцене
+        // Check that the scene contains the image object.
         if (attachmentImageUI != null)
         {
             if (data.attachmentIcon != null)

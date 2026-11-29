@@ -67,7 +67,7 @@ public class StrangeButtonWindow : DesktopToolkitWindow
         trapped = true;
         confirm.style.display = DisplayStyle.None;
         var label = window.Q<Label>("password");
-        label.text = "Password: " + desktop.ButtonPassword;
+        label.text = GameText.Get("Password: ") + desktop.ButtonPassword;
         label.selection.isSelectable = true;
         window.Q("dialog").style.display = DisplayStyle.Flex;
     }

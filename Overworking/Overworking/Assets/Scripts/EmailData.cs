@@ -14,7 +14,7 @@ public class EmailData : ScriptableObject
     public string subject;
     [TextArea(10, 20)] public string bodyText;
 
-    [Header("Визуал")]
-    public Sprite senderIcon; // Аватарка
-    public Sprite attachmentIcon; // Картинка ТЗ (если есть)
+    [Header("Appearance")]
+    public Sprite senderIcon; // Sender avatar
+    public Sprite attachmentIcon; // Optional attachment icon
 }

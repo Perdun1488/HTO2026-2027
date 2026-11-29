@@ -14,8 +14,8 @@ public sealed class KasperSession
     public int FoundCount => found.Count;
     public bool Scanning { get; private set; }
     public bool CanRemove => !Scanning && Remaining > 0 && found.Exists(id => id != ImmuneAdware);
-    public string Log { get; private set; } = "Kasper Antivirus initialized.\nReady to scan your computer.";
-    public string Status { get; private set; } = "Ready.";
+    public string Log { get; private set; } = GameText.Get("Kasper Antivirus initialized.\nReady to scan your computer.");
+    public string Status { get; private set; } = GameText.Get("Ready.");
 
     public bool HasThreat(string id) => active.Contains(id);
     public void AddThreat(string id)
@@ -33,7 +33,7 @@ public sealed class KasperSession
         started = now;
         Scanning = true;
         found.Clear();
-        Status = "Scanning system directories...";
+        Status = GameText.Get("Scanning system directories...");
         Log = Status;
     }
 
@@ -42,8 +42,8 @@ public sealed class KasperSession
         if (!Scanning || Percent(now) < 100) return;
         Scanning = false;
         found.AddRange(active);
-        foreach (var id in found) Log += "\n[THREAT] " + id + (id == ImmuneAdware ? " (immune)" : " detected.");
-        Status = found.Count == 0 ? "No threats detected." : $"Scan complete. Threats found: {found.Count}.";
+        foreach (var id in found) Log += GameText.Get("\n[THREAT] ") + id + (id == ImmuneAdware ? GameText.Get(" (immune)") : GameText.Get(" detected."));
+        Status = found.Count == 0 ? GameText.Get("No threats detected.") : GameText.Format("Scan complete. Threats found: {0}.", found.Count);
         Log += "\n" + Status;
     }
 
@@ -57,18 +57,18 @@ public sealed class KasperSession
             if (active.Remove(id))
             {
                 Remaining--;
-                Log += "\n[REMOVED] " + id;
+                Log += GameText.Get("\n[REMOVED] ") + id;
             }
             found.RemoveAt(i);
         }
-        Status = active.Count == 0 ? "Your computer is protected." : "Threats remain on your computer.";
+        Status = active.Count == 0 ? GameText.Get("Your computer is protected.") : GameText.Get("Threats remain on your computer.");
     }
 
     internal bool TryRenew()
     {
         if (Remaining != 0) return false;
         Remaining = Capacity;
-        Status = "License renewed.";
+        Status = GameText.Get("License renewed.");
         return true;
     }
 }

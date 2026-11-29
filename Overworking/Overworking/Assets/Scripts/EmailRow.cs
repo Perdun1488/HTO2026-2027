@@ -25,7 +25,7 @@ public class EmailRow : MonoBehaviour
         }
     }
 
-    // Привяжи к OnClick этой кнопки
+    // Bind to this button's OnClick event.
     public void OnClick()
     {
         manager.ShowEmailContent(emailData);

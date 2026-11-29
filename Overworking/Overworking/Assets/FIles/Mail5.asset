@@ -15,5 +15,5 @@ MonoBehaviour:
   availableAtStart: 0
   attachmentPrefab: {fileID: 2179055162631485075, guid: b07dd27c69674f43bff8e8cac6945c26, type: 3}
   senderName: HR Department
-  subject: Заявки сотрудников
-  bodyText: "Скачайте RequestManager.exe и обработайте 10 заявок по регламенту компании. Следите за входящей почтой. Отправьте код отчёта в HR Department: оплата до 1 000 ₽, за каждую ошибку вычитается 100 ₽."
+  subject: Employee requests
+  bodyText: "Download RequestManager.exe and process 10 requests under the company rules. Keep an eye on your inbox. Send your report code to the HR Department to collect up to 1,000 ₽. Each incorrect decision costs you 100 ₽."

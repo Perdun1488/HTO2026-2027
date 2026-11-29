@@ -4,13 +4,13 @@
         <ui:VisualElement name="titlebar"><ui:Label name="title"/><ui:Button name="close" text="×"/></ui:VisualElement>
         <ui:ScrollView class="request-scroll">
             <ui:Label name="number"/>
-            <ui:Label name="budget" text="Новое письмо от HR: «Оптимизация расходов». Регламент обновлён."/>
+            <ui:Label name="budget" text="New mail: Cost optimization. The purchasing rules have changed."/>
             <ui:VisualElement class="request-form">
                 <ui:Label name="kind"/><ui:Label name="employee"/><ui:Label name="detail"/><ui:Label name="amount"/>
             </ui:VisualElement>
             <ui:Button name="toggle"/><ui:Label name="rules"/>
-            <ui:VisualElement class="actions"><ui:Button name="approve" text="Одобрить"/><ui:Button name="reject" text="Отклонить"/></ui:VisualElement>
-            <ui:Label name="feedback"/><ui:Button name="next" text="Следующая заявка"/>
+            <ui:VisualElement class="actions"><ui:Button name="approve" text="Approve"/><ui:Button name="reject" text="Reject"/></ui:VisualElement>
+            <ui:Label name="feedback"/><ui:Button name="next" text="Next request"/>
             <ui:Label name="report"/>
         </ui:ScrollView>
         <ui:Label name="progress"/>

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class DownloadButton : MonoBehaviour
 {
-    public GameObject fileIconPrefab; // Твой префаб иконки
+    public GameObject fileIconPrefab; // Shortcut prefab
 
     public void Download()
     {

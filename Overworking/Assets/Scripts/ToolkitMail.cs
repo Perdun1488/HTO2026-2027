@@ -111,8 +111,8 @@ public class ToolkitMail : DesktopToolkitWindow
         bool available = !desktop.HasIcon(file);
         var button = new Button(() => desktop.SpawnIcon(file));
         button.text = selected.additionalAttachments != null && selected.additionalAttachments.Length > 0
-            ? file.name : "Download attachment";
-        if (!available) button.text += " (Downloaded)";
+            ? file.name : GameText.Get("Download attachment");
+        if (!available) button.text += GameText.Get(" (Downloaded)");
         if (selected.attachmentIcon) button.Add(Icon(selected.attachmentIcon));
         button.SetEnabled(available);
         downloads.Add(button);
@@ -130,24 +130,24 @@ public class ToolkitMail : DesktopToolkitWindow
             {
                 case "money":
                     desktop.AddTestMoney();
-                    status.text = $"Admin: +1000 ₽. Balance: {desktop.Balance} ₽.";
+                    status.text = GameText.Format("Admin: +1000 ₽. Balance: {0} ₽.", desktop.Balance);
                     break;
                 case "virus":
                     desktop.AddTestVirus();
-                    status.text = $"Admin: virus added. Active threats: {desktop.Antivirus.ActiveCount}.";
+                    status.text = GameText.Format("Admin: virus added. Active threats: {0}.", desktop.Antivirus.ActiveCount);
                     break;
                 case "next":
                     if (desktop.AllAssignmentsComplete)
                     {
-                        status.text = "All tasks are already complete.";
+                        status.text = GameText.Get("All tasks are already complete.");
                         status.style.color = Color.black;
                         return;
                     }
                     desktop.CompleteAssignment();
-                    status.text = "Admin: task complete.";
+                    status.text = GameText.Get("Admin: task complete.");
                     break;
                 default:
-                    status.text = "Unknown admin command.";
+                    status.text = GameText.Get("Unknown admin command.");
                     status.style.color = (Color)new Color32(145,0,0,255);
                     return;
             }
@@ -160,15 +160,15 @@ public class ToolkitMail : DesktopToolkitWindow
         bool validBody = desktop.IsExpectedReply(message, answer);
         bool accepted = validTo && validBody;
         if (string.IsNullOrWhiteSpace(to.value) || string.IsNullOrWhiteSpace(body.value))
-            status.text = "Please enter a recipient and message.";
+            status.text = GameText.Get("Please enter a recipient and message.");
         else if (accepted)
         {
             int reward = desktop.PayReport(message, answer);
-            status.text = $"Report accepted. Earned: {reward} ₽. Balance: {desktop.Balance} ₽.";
+            status.text = GameText.Format("Report accepted. Earned: {0} ₽. Balance: {1} ₽.", reward, desktop.Balance);
             to.value = body.value = window.Q<TextField>("topic").value = "";
         }
-        else if (!validTo && !validBody) status.text = "Incorrect recipient and text. Please re-read the task.";
-        else status.text = validTo ? "Incorrect report text. Please copy it exactly from the file." : "Incorrect recipient. Check the incoming mail.";
+        else if (!validTo && !validBody) status.text = GameText.Get("Incorrect recipient and text. Please re-read the task.");
+        else status.text = validTo ? GameText.Get("Incorrect report text. Please copy it exactly from the file.") : GameText.Get("Incorrect recipient. Check the incoming mail.");
         status.style.color = accepted ? (Color)new Color32(0,95,0,255) : (Color)new Color32(145,0,0,255);
     }
 

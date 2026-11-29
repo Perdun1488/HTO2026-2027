@@ -4,7 +4,7 @@ using Random = UnityEngine.Random;
 
 public class SortingSession
 {
-    public static readonly string[] Folders = { "Документы", "Изображения", "Аудио", "Архивы", "Конфиденциально", "Карантин" };
+    public static readonly string[] Folders = { "Documents", "Images", "Audio", "Archives", "Confidential", "Quarantine" };
     private static readonly string[][] Pools = {
         new[] { "Salary_2026_FINAL_FINAL.xlsx", "HowToFireIntern.pdf", "Minutes.docx", "Invoice.xlsx", "LunchPolicy.pdf", "Expenses.docx", "Roster.xlsx", "Report.pdf" },
         new[] { "DefinitelyNotVirus.png", "Cat.png", "Office.jpg", "Parking.jpg", "Logo.png", "Portrait.jpg", "Badge.png" },
@@ -32,9 +32,9 @@ public class SortingSession
     private void NextRound()
     {
         Round++;
-        Message = Round == 1 ? "Стажёр перепутал файлы. Разложите их по расширениям." :
-            Round == 2 ? "Справились? Отлично. Теперь вы отвечаете ещё и за архивы." :
-            "Вас повысили до специалиста по безопасности. PRIVATE_ → Конфиденциально. .exe, .scr, .bat → Карантин.";
+        Message = Round == 1 ? GameText.Get("The intern mixed up the files. Sort them by file extension.") :
+            Round == 2 ? GameText.Get("Finished already? Great. You're in charge of archives now, too.") :
+            GameText.Get("You've been promoted to security specialist. PRIVATE_ → Confidential. .exe, .scr, .bat → Quarantine.");
         Array.Copy(Plans[Round - 1], expected, 6);
         for (int i = 0; i < 6; i++)
         {
@@ -60,7 +60,7 @@ public class SortingSession
             int errors = 0;
             for (int i = 0; i < 6; i++)
                 if (Assigned[i] != expected[i]) { Assigned[i] = -1; errors++; }
-            if (errors > 0) Message = "Возвращено файлов: " + errors + ". Проверьте папки.";
+            if (errors > 0) Message = GameText.Get("Files returned: ") + errors + GameText.Get(". Check the folders and try again.");
             else if (Round < 3) NextRound();
             else Code = Guid.NewGuid().ToString("N").Substring(0, 8).ToUpperInvariant();
         }

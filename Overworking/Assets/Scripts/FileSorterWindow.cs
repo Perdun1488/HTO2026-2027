@@ -55,12 +55,12 @@ public class FileSorterWindow : DesktopToolkitWindow
         files.Clear();
         folders.Clear();
         var status = window.Q<Label>("status");
-        status.text = session.Code == null ? $"Раунд {session.Round}/3     Распределено: {session.Count}/6" :
-            "Код подтверждения: " + session.Code;
+        status.text = session.Code == null ? GameText.Format("Round {0}/3     Sorted: {1}/6", session.Round, session.Count) :
+            GameText.Get("Confirmation code: ") + session.Code;
         status.selection.isSelectable = true;
-        window.Q<Label>("notice").text = session.Code == null ? session.Message : "Порядок восстановлен. Отправьте код в HR.";
+        window.Q<Label>("notice").text = session.Code == null ? session.Message : GameText.Get("All files sorted. Send the code to HR.");
         window.Q<Label>("rules").text = session.Round == 3 && session.Code == null ?
-            "PRIVATE_ → Конфиденциально     .exe / .scr / .bat → Карантин" : "";
+            GameText.Get("PRIVATE_ → Confidential     .exe / .scr / .bat → Quarantine") : "";
         window.Q("rules").style.display = session.Round == 3 && session.Code == null ? DisplayStyle.Flex : DisplayStyle.None;
         if (session.Code != null) return;
         for (int i = 0; i < 6; i++)

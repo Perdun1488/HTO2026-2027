@@ -31,14 +31,14 @@ public class ArchivePuzzle
         int match = 0;
         for (int i = 0; i < code.Length; i++) if (pending[i] == code[i]) match++;
         Attempts++;
-        History += pending + "   Match: " + match + "/6\n";
+        History += pending + GameText.Get("   Match: ") + match + "/6\n";
         pending = null;
         if (match == 6) Hash = Guid.NewGuid().ToString("N").Substring(0, 8).ToUpperInvariant();
         else if (Attempts == 8)
         {
             secret = (secret + UnityEngine.Random.Range(1, 64)) % 64;
             Attempts = 0;
-            History = "Match: " + match + "/6\nNew password generated.\n";
+            History = GameText.Get("Match: ") + match + GameText.Get("/6\nNew password generated.\n");
         }
         Changed?.Invoke();
     }

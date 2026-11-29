@@ -3,46 +3,46 @@ using UnityEngine.UI;
 
 public class MailTabs : MonoBehaviour
 {
-    [Header("Ссылки на вкладки")]
-    public Button tabInput;   // Кнопка "Входящие"
-    public Button tabOutput;  // Кнопка "Исходящие"
+    [Header("Tab references")]
+    public Button tabInput;   // Inbox button
+    public Button tabOutput;  // Outgoing button
 
-    [Header("Спрайты (Картинки)")]
+    [Header("Tab sprites")]
     public Sprite inputActive;
     public Sprite inputInactive;
     public Sprite outputActive;
     public Sprite outputInactive;
 
-    [Header("Контент (Окна)")]
-    public GameObject contentInput;  // Окно с входящими
-    public GameObject contentOutput; // Окно с исходящими
+    [Header("Tab panels")]
+    public GameObject contentInput;  // Inbox panel
+    public GameObject contentOutput; // Outgoing panel
 
     void Start()
     {
-        // В самом начале делаем активной вкладку "Входящие"
+        // Select the inbox on startup.
         OpenOutput();
     }
 
-    // Привяжи к кнопке "Входящие" (OnClick)
+    // Bind to the inbox button's OnClick event.
     public void OpenInput()
     {
-        // 1. Показываем контент
+        // 1. Show the panel.
         contentInput.SetActive(true);
         contentOutput.SetActive(false);
 
-        // 2. Меняем картинки на кнопках
+        // 2. Update the button sprites.
         tabInput.image.sprite = inputActive;
         tabOutput.image.sprite = outputInactive;
     }
 
-    // Привяжи к кнопке "Исходящие" (OnClick)
+    // Bind to the outgoing button's OnClick event.
     public void OpenOutput()
     {
-        // 1. Показываем контент
+        // 1. Show the panel.
         contentInput.SetActive(false);
         contentOutput.SetActive(true);
 
-        // 2. Меняем картинки на кнопках
+        // 2. Update the button sprites.
         tabInput.image.sprite = inputInactive;
         tabOutput.image.sprite = outputActive;
     }

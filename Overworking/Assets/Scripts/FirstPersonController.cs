@@ -150,10 +150,10 @@ public class FirstPersonController : MonoBehaviour
 
     private void HandleMouseLook()
     {
-        rotationX -= Input.GetAxis("Mouse Y") * lookSpeedY;
+        rotationX -= Input.GetAxis("Mouse Y") * lookSpeedY * WorkstationPreferences.LookScale * WorkstationPreferences.VerticalDirection;
         rotationX = Mathf.Clamp(rotationX, -upperLookLimit, lowerLookLimit);
         playerCamera.transform.localRotation = Quaternion.Euler(rotationX, 0, 0);
-        rotationY += Input.GetAxis("Mouse X") * lookSpeedX;
+        rotationY += Input.GetAxis("Mouse X") * lookSpeedX * WorkstationPreferences.LookScale;
         rotationY = Mathf.Clamp(rotationY, -leftLookLimit, rightLookLimit);
         transform.rotation = Quaternion.Euler(0, rotationY, 0);
     }

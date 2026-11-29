@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CameraZooming : MonoBehaviour
 {
-    [Header("UI Canvas'ы")]
+    [Header("UI canvases")]
     public GameObject worldCanvas;
     public GameObject screenCanvas;
 

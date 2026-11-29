@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
     public FirstPersonController player;
     void Start()
     {
-        Invoke(nameof(EnablePlayerScript), 1.5f);
+        Invoke(nameof(EnablePlayerScript), 10f);
     }
 
     public void EnablePlayerScript() {

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   availableAtStart: 1
   attachmentPrefab: {fileID: 2179055162631485075, guid: edd67ac35830b22478cfe3712ec2c6a1, type: 3}
+  additionalAttachments: []
   senderName: HR Department
   senderEmail: 
   subject: First work!
@@ -28,4 +29,4 @@ MonoBehaviour:
     write content it to your reply. \r\n\r\nWe believe in you. Don't let us down.\r\n\r\nBest
     regards,\r\nThe HR Department."
   senderIcon: {fileID: 21300000, guid: 2b9bf8ec5d54fe249ac9e20979ccd42c, type: 3}
-  attachmentIcon: {fileID: 21300000, guid: d4333c3943f4a11439fd8a22fc31142e, type: 3}
+  attachmentIcon: {fileID: 0}

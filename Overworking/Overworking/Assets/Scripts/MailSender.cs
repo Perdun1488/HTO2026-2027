@@ -9,35 +9,35 @@ public class MailSender : MonoBehaviour
     public TMP_InputField bodyInput;
     public TextMeshProUGUI statusText;
 
-    [Header("Правильные ответы")]
+    [Header("Expected answers")]
     public string correctRecipient = "Tech Lead";
 
-    [Tooltip("Текст, который игрок должен ввести в поле Body")]
+    [Tooltip("Text the player must enter in the message body")]
     public string correctBodyText = "Floccinaucinihilipilification";
 
     public void SendMail()
     {
-        // 1. Проверяем, заполнены ли поля
+        // 1. Check for empty fields.
         if (string.IsNullOrEmpty(recipientInput.text) || string.IsNullOrEmpty(bodyInput.text))
         {
             ShowStatus("Please fill in all fields!", Color.red);
             return;
         }
 
-        // 2. Проверяем получателя (игнорируя пробелы по краям и регистр)
+        // 2. Check the recipient, ignoring surrounding whitespace and case.
         bool isRecipientCorrect = recipientInput.text.Trim().ToLower() == correctRecipient.ToLower();
 
-        // 3. Проверяем текст (игнорируя пробелы по краям и регистр)
+        // 3. Check the body, ignoring surrounding whitespace and case.
         bool isBodyCorrect = bodyInput.text.Trim().ToLower() == correctBodyText.ToLower();
 
-        // 4. Логика успеха/неудачи
+        // 4. Show the result.
         if (isRecipientCorrect && isBodyCorrect)
         {
-            // УСПЕХ! Всё верно
+            // The report is valid.
             ShowStatus("Report sent successfully! Task complete.", Color.green);
             Debug.Log("GAME COMPLETED!");
 
-            // Очищаем поля
+            // Clear the fields.
             recipientInput.text = "";
             subjectInput.text = "";
             bodyInput.text = "";

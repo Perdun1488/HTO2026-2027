@@ -13,8 +13,8 @@ public class FileInteractable : MonoBehaviour
         if (manager != null)
         {
             if (application) manager.OpenApplication(application);
-            else if (fileData) manager.OpenWindow(fileData); // Открываем окно с ТЗ
-            // Иконку НЕ удаляем! Пусть висит на рабочем столе.
+            else if (fileData) manager.OpenWindow(fileData); // Open the assignment document.
+            // Keep the shortcut on the desktop.
         }
     }
 }

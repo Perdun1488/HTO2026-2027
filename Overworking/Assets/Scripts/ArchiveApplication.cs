@@ -20,7 +20,7 @@ public class ArchiveApplication : DesktopToolkitWindow
             input.isPasswordField = true;
             input.RegisterCallback<KeyDownEvent>(e => {
                 if (!IsEnter(e.keyCode)) return;
-                result.text = "Incorrect password.";
+                result.text = GameText.Get("Incorrect password.");
                 e.StopPropagation();
                 e.PreventDefault();
             }, TrickleDown.TrickleDown);
@@ -54,7 +54,7 @@ public class ArchiveApplication : DesktopToolkitWindow
                 guess = "";
                 puzzle.Submit(submitted);
             }
-            else status.text = "Enter all six digits.";
+            else status.text = GameText.Get("Enter all six digits.");
         }
         else if (key == KeyCode.Backspace)
         {
@@ -84,9 +84,9 @@ public class ArchiveApplication : DesktopToolkitWindow
     private void Refresh()
     {
         var puzzle = desktop.Archive;
-        window.Q<Label>("remaining").text = "Current guesses remaining: " + (8 - puzzle.Attempts);
+        window.Q<Label>("remaining").text = GameText.Get("Current guesses remaining: ") + (8 - puzzle.Attempts);
         result.text = puzzle.History.TrimEnd();
-        status.text = puzzle.Hash != null ? "Hash: " + puzzle.Hash : puzzle.Busy ? "Processing..." : "";
+        status.text = puzzle.Hash != null ? GameText.Get("Hash: ") + puzzle.Hash : puzzle.Busy ? GameText.Get("Processing...") : "";
         DrawDigits();
         window.Q<ScrollView>("log").schedule.Execute(() => window.Q<ScrollView>("log").ScrollTo(result));
     }

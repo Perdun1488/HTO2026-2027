@@ -52,17 +52,17 @@ public class AppStoreWindow : DesktopToolkitWindow
             info.Add(nameLabel);
             info.Add(new Label(product.description));
             row.Add(info);
-            var price = new Label(product.price == 0 ? "FREE" : $"{product.price:#,0} ₽");
+            var price = new Label(product.price == 0 ? GameText.Get("FREE") : $"{product.price:#,0} ₽");
             price.AddToClassList("price");
             row.Add(price);
             var action = new Button(() => desktop.TryInstall(product.shortcut, product.price, product.consumesRam));
-            action.text = installed ? "Installed" : product.price == 0 ? "Install" : "Buy...";
+            action.text = installed ? GameText.Get("Installed") : product.price == 0 ? GameText.Get("Install") : GameText.Get("Buy...");
             action.AddToClassList("action");
             action.SetEnabled(!installed && desktop.Balance >= product.price);
             row.Add(action);
             catalog.Add(row);
         }
-        window.Q<Label>("count").text = $"{catalog.childCount} application(s) available.";
+        window.Q<Label>("count").text = GameText.Format("{0} application(s) available.", catalog.childCount);
     }
 
     protected override void OnDestroy()

@@ -94,7 +94,7 @@ public class DesktopManager : MonoBehaviour
         var background = alert.GetComponent<Image>();
         background.color = new Color32(53, 35, 36, 255);
         background.raycastTarget = false;
-        var label = new GameObject("Message", typeof(RectTransform), typeof(TMPro.TextMeshProUGUI)).GetComponent<TMPro.TextMeshProUGUI>();
+        var label = new GameObject(GameText.Get("Message"), typeof(RectTransform), typeof(TMPro.TextMeshProUGUI)).GetComponent<TMPro.TextMeshProUGUI>();
         label.transform.SetParent(rect, false);
         label.rectTransform.anchorMin = Vector2.zero;
         label.rectTransform.anchorMax = Vector2.one;
@@ -104,7 +104,7 @@ public class DesktopManager : MonoBehaviour
         label.fontSizeMin = 9;
         label.fontSizeMax = 16;
         label.raycastTarget = false;
-        label.text = "<b>Система безопасности</b>\nНа вашем компьютере обнаружен вирус.\nРекомендуется проверка системы.";
+        label.text = GameText.Get("<b>System security</b>\nA virus was detected on your computer.\nRun a system scan.");
         Destroy(alert, 3f);
     }
 

@@ -25,32 +25,32 @@ public class RequestManagerWindow : DesktopToolkitWindow
         var item = session.Current;
         bool done = session.Code != null;
         bool decided = session.Feedback != null;
-        var title = item.Type == RequestSession.Kind.Purchase ? "Покупка" :
-            item.Type == RequestSession.Kind.Leave ? "Отпуск" : "Компенсация";
-        window.Q<Label>("number").text = $"Заявка №{shownIndex+1:000}   ·   {shownIndex+1}/{session.Total}";
+        var title = item.Type == RequestSession.Kind.Purchase ? GameText.Get("Purchase") :
+            item.Type == RequestSession.Kind.Leave ? GameText.Get("Leave") : GameText.Get("Reimbursement");
+        window.Q<Label>("number").text = GameText.Format("Request #{0:000}   ·   {1}/{2}", shownIndex+1, shownIndex+1, session.Total);
         window.Q<Label>("kind").text = title;
         window.Q<Label>("employee").text = item.Employee + "   /   " + item.Department;
         window.Q<Label>("detail").text = item.Description;
         window.Q<Label>("amount").text = item.Type == RequestSession.Kind.Leave ?
-            $"Продолжительность: {item.Amount} дн." : $"Сумма: {item.Amount:N0} ₽";
-        window.Q<Label>("progress").text = $"Обработано: {session.Processed}/{session.Total}     Ошибок: {session.Errors}";
+            GameText.Format("Duration: {0} days", item.Amount) : GameText.Format("Amount: {0:N0} ₽", item.Amount);
+        window.Q<Label>("progress").text = GameText.Format("Processed: {0}/{1}     Errors: {2}", session.Processed, session.Total, session.Errors);
         window.Q<Label>("feedback").text = session.Feedback ?? "";
         window.Q<Button>("approve").SetEnabled(!decided);
         window.Q<Button>("reject").SetEnabled(!decided);
         window.Q("next").style.display = decided && !done ? DisplayStyle.Flex : DisplayStyle.None;
         window.Q("report").style.display = done ? DisplayStyle.Flex : DisplayStyle.None;
-        if (done) window.Q<Label>("report").text = $"Код отчёта: {session.Code}\nОплата по отчёту: {session.Reward} ₽. Отправьте код в HR.";
+        if (done) window.Q<Label>("report").text = GameText.Format("Report code: {0}\nPayment: {1} ₽. Send the code to HR.", session.Code, session.Reward);
         window.Q("budget").style.display = session.Processed == 5 ? DisplayStyle.Flex : DisplayStyle.None;
-        window.Q<Button>("toggle").text = showRules ? "Скрыть регламент" : "Открыть CompanyRules";
+        window.Q<Button>("toggle").text = showRules ? GameText.Get("Hide company rules") : GameText.Get("View company rules");
         var rules = window.Q<Label>("rules");
         rules.style.display = showRules ? DisplayStyle.Flex : DisplayStyle.None;
-        rules.text = $"CORPORATE REGULATIONS   Version 1.{(session.Processed >= 5 ? 1 : 0)}\n\n" +
-            $"1. Максимальная стоимость покупки — {session.Limit:N0} ₽.\n" +
-            "2. Электронное оборудование разрешено приобретать только отделу IT.\n" +
-            "3. Продолжительность отпуска не должна превышать 14 дней.\n" +
-            "4. Компенсация расходов не должна превышать 5 000 ₽.\n" +
-            "5. Заявки от директора одобряются независимо от остальных правил.\n\n" +
-            "При нарушении хотя бы одного применимого правила заявка должна быть отклонена.\n© HR Department.";
+        rules.text = GameText.Format("CORPORATE REGULATIONS   Version 1.{0}\n\n", (session.Processed >= 5 ? 1 : 0)) +
+            GameText.Format("1. Maximum purchase amount: {0:N0} ₽.\n", session.Limit) +
+            GameText.Get("2. Only IT may purchase electronic equipment.\n") +
+            GameText.Get("3. Leave is limited to 14 days.\n") +
+            GameText.Get("4. Expense reimbursement is limited to 5,000 ₽.\n") +
+            GameText.Get("5. Always approve requests from the director.\n\n") +
+            GameText.Get("Reject any request that breaks an applicable rule.\n© HR Department.");
     }
 
     protected override void OnDestroy()

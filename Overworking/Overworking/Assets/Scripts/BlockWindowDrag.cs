@@ -3,9 +3,9 @@ using UnityEngine.EventSystems;
 
 public class BlockWindowDrag : MonoBehaviour, IDragHandler
 {
-    // Этот метод "перехватывает" перетаскивание
+    // Intercept drag events.
     public void OnDrag(PointerEventData eventData)
     {
-        // Ничего
+        // Intentionally empty.
     }
 }
