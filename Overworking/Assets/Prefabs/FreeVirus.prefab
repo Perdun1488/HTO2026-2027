@@ -147,7 +147,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fileData: {fileID: 0}
-  application: {fileID: 0}
+  application: {fileID: 4538393219948940018, guid: 9f52cb9d13c4462b99cb1638e668067d, type: 3}
 --- !u!1 &2939727753626189334
 GameObject:
   m_ObjectHideFlags: 0

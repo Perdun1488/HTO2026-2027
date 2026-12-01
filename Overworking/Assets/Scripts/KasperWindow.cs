@@ -8,6 +8,7 @@ public sealed class KasperWindow : DesktopToolkitWindow
     private VisualElement fill;
     private int lastPercent = -1, lastWait = -1, lastActive = -1, lastRemaining = -1, lastBalance = -1;
     private string lastStatus;
+    private bool lastRussian;
     private KasperSession session => desktop.Antivirus;
 
     public override void Setup(DesktopManager owner, WindowData data)
@@ -24,7 +25,7 @@ public sealed class KasperWindow : DesktopToolkitWindow
         scan = window.Q<Button>("scan");
         remove = window.Q<Button>("remove");
         buy = window.Q<Button>("buy");
-        scan.clicked += () => session.StartScan(Time.realtimeSinceStartupAsDouble);
+        scan.clicked += () => session.StartScan(session.Clock);
         remove.clicked += session.RemoveDetected;
         buy.clicked += () => desktop.TryRenewKasper();
         Update();
@@ -33,11 +34,12 @@ public sealed class KasperWindow : DesktopToolkitWindow
     private void Update()
     {
         if (window == null) return;
-        double now = Time.realtimeSinceStartupAsDouble;
-        session.UpdateScan(now);
+        double now = session.Clock;
         int progress = session.Percent(now), wait = session.WaitSeconds(now);
         if (lastPercent == progress && lastWait == wait && lastActive == session.ActiveCount &&
-            lastRemaining == session.Remaining && lastStatus == session.Status && lastBalance == desktop.Balance) return;
+            lastRemaining == session.Remaining && lastStatus == session.Status && lastBalance == desktop.Balance &&
+            lastRussian == GameText.Russian) return;
+        lastRussian = GameText.Russian;
         lastPercent = progress;
         lastWait = wait;
         lastActive = session.ActiveCount;

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class FirstPersonController : MonoBehaviour
 {
-    public bool CanMove {  get; private set; } = true;
+    public bool CanMove => !ending && !phoneInteraction && !activeScreen;
     private bool IsSprinting => canSprint && Input.GetKey(sprintKey);
     private bool ShouldJump => Input.GetKeyDown(jumpKey) && characterController.isGrounded;
     private bool ShouldCrouch => Input.GetKeyDown(crouchKey) && !duringCrouchAnimation && characterController.isGrounded;
@@ -69,6 +69,9 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private LayerMask interactionLayer = default;
     private Interactable currentInteractable;
     private InteractableScreen activeScreen;
+    private bool ending;
+    private bool phoneInteraction;
+    public void FreezeForEnding() => ending = true;
 
     [Header("Footstep Parameters")]
     [SerializeField] private float baseStepSpeed = 0.5f;
@@ -102,12 +105,12 @@ public class FirstPersonController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (ending || phoneInteraction) return;
         if (activeScreen)
         {
-            if (Input.GetKeyDown(EscapeKey))
+            if (Input.GetKeyDown(EscapeKey) || Input.GetMouseButtonDown(2))
             {
                 activeScreen.OnEscaping();
-                activeScreen = null;
             }
             return;
         }
@@ -137,6 +140,27 @@ public class FirstPersonController : MonoBehaviour
 
             ApplyFinalMovements();
         }
+    }
+
+    public void EndComputerInteraction(InteractableScreen screen)
+    {
+        if (activeScreen == screen) activeScreen = null;
+    }
+
+    internal bool TryBeginPhoneInteraction()
+    {
+        if (ending || activeScreen || phoneInteraction) return false;
+        phoneInteraction = true;
+        return true;
+    }
+
+    internal void EndPhoneInteraction()
+    {
+        if (!phoneInteraction) return;
+        phoneInteraction = false;
+        if (ending) return;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     private void HandleMovementInput()
@@ -201,7 +225,7 @@ public class FirstPersonController : MonoBehaviour
     private void HandleInteractionInput()
     {
         if (!currentInteractable) return;
-        if (Input.GetKeyDown(InteractKey))
+        if (Input.GetKeyDown(InteractKey) || Input.GetMouseButtonDown(0))
         {
             activeScreen = currentInteractable as InteractableScreen;
             if (activeScreen)

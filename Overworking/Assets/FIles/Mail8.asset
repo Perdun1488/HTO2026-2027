@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3b6c5d599c624146a8354ae403f3869, type: 3}
+  m_Name: Mail8
+  m_EditorClassIdentifier:
+  availableAtStart: 0
+  attachmentPrefab: {fileID: 2179055162631485075, guid: b1d2c4f43323772b4283f15dc7da1ea1, type: 3}
+  additionalAttachments: []
+  russianVersion: {fileID: 11400000, guid: 9ff41d48a1eebaf08181e53b1d710c2c, type: 2}
+  senderName: HR Department
+  subject: "For external distribution"
+  bodyText: "Download ConfidentialDocument.exe and prepare a public and a partner copy. Click values to redact them. Read the policy and preserve required fields. Legal may update the rules after the first document. Send the approval code to HR Department."

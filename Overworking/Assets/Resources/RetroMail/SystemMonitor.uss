@@ -1,0 +1,12 @@
+#window.ram-monitor { width: 410px; height: 245px; font-size: 13px; }
+.ram-monitor #title { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ram-card { background-color: white; padding: 6px; flex-grow: 1; min-height: 0; }
+.ram-header { flex-direction: row; justify-content: space-between; align-items: center; }
+#ram-amount, #ram-processes-title { -unity-font-style: bold; }
+#ram-meter { height: 14px; flex-direction: row; padding: 2px; margin: 4px 0; background-color: #e4e4e4;
+    border-width: 1px; border-color: #808080 #ffffff #ffffff #808080; }
+.ram-segment { flex: 1 1 0; min-width: 0; margin: 0 1px; background-color: #cacaca; }
+#ram-processes { flex-grow: 1; min-height: 0; }
+.ram-row { padding: 3px 1px; margin: 0; white-space: normal; border-bottom-width: 1px; border-bottom-color: #e8e8e8; }
+.ram-high { color: #a12020; }
+#ram-warning { padding: 3px 0 0; font-size: 12px; white-space: normal; }

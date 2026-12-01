@@ -27,11 +27,17 @@ public class InteractableScreen : Interactable
 
     public override void OnEscaping() {
 
-        CameraAnimator.SetBool("Zoomed", false);
-
+        var zoom = CameraAnimator.GetComponent<CameraZooming>();
+        if (!zoom.BeginZoomOut(FinishExit)) return;
 
         canvasRaycaster.enabled = false;
+        CameraAnimator.SetBool("Zoomed", false);
+    }
+
+    private void FinishExit()
+    {
         crosshair.SetActive(true);
+        playerController.EndComputerInteraction(this);
     }
 
     public override void OnLoseFocus() {

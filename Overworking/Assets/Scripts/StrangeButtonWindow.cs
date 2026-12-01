@@ -3,11 +3,15 @@ using UnityEngine.UIElements;
 
 public class StrangeButtonWindow : DesktopToolkitWindow
 {
+    private const float EscapeRadius = 35f;
+    private const float EscapeSpeed = 450f;
     private VisualElement arena;
     private Button confirm;
     private bool trapped;
     private bool pointerInside;
-    private Vector2 pointer;
+    private bool positioned;
+    private Vector2 pointerInPanel, position, corner;
+    private int shownCatches = -1;
 
     public override void Setup(DesktopManager owner, WindowData data)
     {
@@ -15,60 +19,93 @@ public class StrangeButtonWindow : DesktopToolkitWindow
         arena = window.Q("arena");
         confirm = window.Q<Button>("confirm");
         confirm.focusable = false;
-        arena.RegisterCallback<PointerMoveEvent>(e => {
-            pointer = arena.WorldToLocal(e.position);
+        arena.RegisterCallback<PointerMoveEvent>(e =>
+        {
+            pointerInPanel = e.position;
             pointerInside = true;
         });
-        arena.RegisterCallback<PointerLeaveEvent>(e => pointerInside = false);
-        confirm.clicked += () => { if (trapped && AtCorner(confirm.layout.position, arena.layout.size - confirm.layout.size)) Catch(); };
+        arena.RegisterCallback<PointerLeaveEvent>(_ => pointerInside = false);
+        confirm.clicked += Catch;
         window.Q<Button>("ok").clicked += () => Destroy(gameObject);
-        if (owner.ButtonPassword != null) ShowPassword();
+        AddReportCopy(window.Q("dialog"), () => desktop.ButtonPassword);
+        RefreshProgress();
     }
 
     private void Update()
     {
-        if (!pointerInside || confirm == null || confirm.style.display == DisplayStyle.None) return;
-        var rect = confirm.layout;
-        if (trapped && AtCorner(rect.position, arena.layout.size - rect.size)) return;
-        trapped = false;
-        Vector2 away = rect.center - pointer;
-        if (away.sqrMagnitude > 35f * 35f) return;
+        if (confirm == null) return;
+        RefreshProgress();
+        if (!desktop.CanCatchButton || confirm.style.display == DisplayStyle.None) return;
+        Vector2 size = confirm.layout.size;
+        Vector2 limit = arena.contentRect.size - size;
+        if (float.IsNaN(limit.x) || float.IsNaN(limit.y) || limit.x <= 0 || limit.y <= 0) return;
+
+        if (!positioned)
+        {
+            position = confirm.layout.position;
+            positioned = true;
+        }
+        if (trapped)
+        {
+            ApplyPosition(Vector2.Scale(corner, limit));
+            return;
+        }
+
+        position.x = Mathf.Clamp(position.x, 0, limit.x);
+        position.y = Mathf.Clamp(position.y, 0, limit.y);
+        if (!pointerInside) return;
+        var cursor = arena.WorldToLocal(pointerInPanel);
+        Vector2 away = position + size * 0.5f - cursor;
+        if (away.sqrMagnitude > EscapeRadius * EscapeRadius) return;
         if (away.sqrMagnitude < 0.01f) away = Vector2.right;
-        Vector2 limit = Vector2.Max(Vector2.zero, arena.layout.size - rect.size);
-        if (rect.width <= 0 || rect.height <= 0 || limit.x <= 0 || limit.y <= 0) return;
-        Vector2 next = rect.position + away.normalized * (450f * Mathf.Min(Time.unscaledDeltaTime, 0.04f));
-        next.x = Mathf.Clamp(next.x, 0, limit.x);
-        next.y = Mathf.Clamp(next.y, 0, limit.y);
-        confirm.style.left = next.x;
-        confirm.style.top = next.y;
-        trapped = AtCorner(next, limit);
+
+        // Keep movement in continuous panel coordinates. The renderer may round
+        // the displayed layout to device pixels on each frame.
+        Vector2 target = position + away.normalized * (EscapeSpeed * Mathf.Min(Time.unscaledDeltaTime, 0.04f));
+        target.x = Mathf.Clamp(target.x, 0, limit.x);
+        target.y = Mathf.Clamp(target.y, 0, limit.y);
+        ApplyPosition(target);
+        trapped = (target.x == 0 || target.x == limit.x) && (target.y == 0 || target.y == limit.y);
+        if (trapped) corner = new Vector2(target.x == 0 ? 0 : 1, target.y == 0 ? 0 : 1);
     }
 
-    private static bool AtCorner(Vector2 position, Vector2 limit)
+    private void ApplyPosition(Vector2 target)
     {
-        return limit.x > 0 && limit.y > 0 &&
-            (Mathf.Abs(position.x) < 0.5f || Mathf.Abs(limit.x - position.x) < 0.5f) &&
-            (Mathf.Abs(position.y) < 0.5f || Mathf.Abs(limit.y - position.y) < 0.5f);
+        position = target;
+        confirm.style.left = target.x;
+        confirm.style.top = target.y;
     }
 
     private void Catch()
     {
-        if (desktop.RegisterButtonCatch() != null) { ShowPassword(); return; }
+        if (!trapped || !desktop.CanCatchButton || desktop.ButtonPassword != null) return;
+        desktop.RegisterButtonCatch();
         trapped = false;
         pointerInside = false;
-        Vector2 center = (arena.layout.size - confirm.layout.size) * 0.5f;
-        confirm.style.left = center.x;
-        confirm.style.top = center.y;
-        window.Q<Label>("title").text = "StrangeButton.exe  " + desktop.ButtonCatches + "/3";
+        ApplyPosition((arena.contentRect.size - confirm.layout.size) * 0.5f);
+        RefreshProgress();
     }
 
-    private void ShowPassword()
+    private void RefreshProgress()
     {
-        trapped = true;
-        confirm.style.display = DisplayStyle.None;
-        var label = window.Q<Label>("password");
-        label.text = GameText.Get("Password: ") + desktop.ButtonPassword;
-        label.selection.isSelectable = true;
-        window.Q("dialog").style.display = DisplayStyle.Flex;
+        if (shownCatches != desktop.ButtonCatches)
+        {
+            shownCatches = desktop.ButtonCatches;
+            window.Q<Label>("title").text = $"StrangeButton.exe  {shownCatches}/3";
+        }
+
+        bool complete = desktop.ButtonPassword != null;
+        bool available = desktop.CanCatchButton && !complete;
+        var display = available ? DisplayStyle.Flex : DisplayStyle.None;
+        if (confirm.style.display == display) return;
+
+        confirm.style.display = display;
+        var dialog = window.Q("dialog");
+        dialog.style.display = available ? DisplayStyle.None : DisplayStyle.Flex;
+        var label = dialog.Q<Label>("password");
+        label.text = complete ? GameText.Get("Password: ") + desktop.ButtonPassword :
+            GameText.Choose("This assignment is no longer active.", "Это задание больше не активно.");
+        label.selection.isSelectable = complete;
+        dialog.Q<Button>("copy-report").style.display = complete ? DisplayStyle.Flex : DisplayStyle.None;
     }
 }

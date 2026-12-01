@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Chrome.uss"/>
+    <Style src="SystemMonitor.uss"/>
+    <ui:VisualElement name="window" class="ram-monitor">
+        <ui:VisualElement name="titlebar"><ui:Label name="title"/><ui:Button name="close" text="×"/></ui:VisualElement>
+        <ui:VisualElement class="ram-card">
+            <ui:VisualElement class="ram-header">
+                <ui:Label name="ram-label"/><ui:Label name="ram-amount"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="ram-meter"/>
+            <ui:Label name="ram-processes-title"/>
+            <ui:ScrollView name="ram-processes" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden"/>
+            <ui:Label name="ram-warning" class="ram-high"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

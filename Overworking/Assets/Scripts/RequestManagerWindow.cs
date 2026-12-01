@@ -4,6 +4,7 @@ public class RequestManagerWindow : DesktopToolkitWindow
 {
     private RequestSession session;
     private bool showRules;
+    private Button copy;
     private int shownIndex;
 
     public override void Setup(DesktopManager owner, WindowData data)
@@ -15,6 +16,7 @@ public class RequestManagerWindow : DesktopToolkitWindow
         window.Q<Button>("next").clicked += session.Next;
         window.Q<Button>("toggle").clicked += () => { showRules = !showRules; Render(); };
         window.Q<Label>("report").selection.isSelectable = true;
+        copy = AddReportCopy(window.Q<ScrollView>().contentContainer, () => session.Code);
         session.Changed += Render;
         Render();
     }
@@ -39,6 +41,7 @@ public class RequestManagerWindow : DesktopToolkitWindow
         window.Q<Button>("reject").SetEnabled(!decided);
         window.Q("next").style.display = decided && !done ? DisplayStyle.Flex : DisplayStyle.None;
         window.Q("report").style.display = done ? DisplayStyle.Flex : DisplayStyle.None;
+        copy.style.display = done ? DisplayStyle.Flex : DisplayStyle.None;
         if (done) window.Q<Label>("report").text = GameText.Format("Report code: {0}\nPayment: {1} ₽. Send the code to HR.", session.Code, session.Reward);
         window.Q("budget").style.display = session.Processed == 5 ? DisplayStyle.Flex : DisplayStyle.None;
         window.Q<Button>("toggle").text = showRules ? GameText.Get("Hide company rules") : GameText.Get("View company rules");

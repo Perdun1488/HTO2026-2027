@@ -1,6 +1,5 @@
 using System.IO;
 using UnityEngine;
-using static SaveManager;
 
 public class SaveManager : MonoBehaviour
 {
@@ -10,15 +9,13 @@ public class SaveManager : MonoBehaviour
 
     [SerializeField] private Transform player;
 
+    [System.Serializable]
     public class SaveObject
     {
         public Vector3 playerPosition;
     }
 
-    private void Awake()
-    {
-
-    }
+    private static string SavePath => Path.Combine(Application.persistentDataPath, "Overworking", "saveFile.sav");
 
     // Update is called once per frame
     void Update()
@@ -35,18 +32,43 @@ public class SaveManager : MonoBehaviour
         {
             playerPosition = player.position,
         });
-        File.WriteAllText(Application.dataPath + "/Saves/saveFile.sav", json);
+        string path = SavePath;
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            string temp = path + ".tmp";
+            File.WriteAllText(temp, json);
+            if (File.Exists(path)) File.Replace(temp, path, null);
+            else File.Move(temp, path);
+        }
+        catch (System.Exception e) when (e is IOException || e is System.UnauthorizedAccessException)
+        {
+            Debug.LogWarning("Could not save player position: " + e.Message);
+        }
     }
 
     public void Load()
     {
-        string json = File.ReadAllText(Application.dataPath + "/Saves/saveFile.sav");
-        SaveObject saveObject = JsonUtility.FromJson<SaveObject>(json);
+        string path = SavePath;
+        if (!File.Exists(path)) path = Path.Combine(Application.dataPath, "Saves", "saveFile.sav");
+        if (!File.Exists(path)) return;
+        var saved = new SaveObject { playerPosition = Vector3.positiveInfinity };
+        try
+        {
+            JsonUtility.FromJsonOverwrite(File.ReadAllText(path), saved);
+        }
+        catch (System.Exception e) when (e is IOException || e is System.UnauthorizedAccessException || e is System.ArgumentException)
+        {
+            Debug.LogWarning("Could not read player position: " + e.Message);
+            return;
+        }
+        if (float.IsNaN(saved.playerPosition.sqrMagnitude) || float.IsInfinity(saved.playerPosition.sqrMagnitude)) return;
         CharacterController cc = player.GetComponent<CharacterController>();
-        if (cc != null) cc.enabled = false;
+        bool restore = cc && cc.enabled;
+        if (restore) cc.enabled = false;
 
-        player.position = saveObject.playerPosition;
+        player.position = saved.playerPosition;
 
-        if (cc != null) cc.enabled = true;
+        if (restore) cc.enabled = true;
     }
 }

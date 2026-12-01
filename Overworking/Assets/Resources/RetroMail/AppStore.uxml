@@ -7,7 +7,7 @@
         <ui:VisualElement class="notice"><ui:Label class="warning" text="!"/><ui:VisualElement class="info"><ui:Label class="product-name" text="Security notice"/><ui:Label text="Your computer may be at risk. We recommend installing antivirus software."/></ui:VisualElement></ui:VisualElement>
         <ui:VisualElement name="tabs"/>
         <ui:VisualElement class="table-head"><ui:Label class="info" text="Application"/><ui:Label class="price" text="Price"/><ui:Label class="action" text="Action"/></ui:VisualElement>
-        <ui:ScrollView name="catalog"/>
+        <ui:ScrollView name="catalog" mode="Vertical" horizontal-scroller-visibility="Hidden"/>
         <ui:Label class="terms" text="All sales are final. No refunds."/>
         <ui:VisualElement class="footer"><ui:Label name="count"/><ui:Label text="Connected"/><ui:Label text="v1.04"/></ui:VisualElement>
     </ui:VisualElement>

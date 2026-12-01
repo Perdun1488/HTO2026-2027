@@ -1,0 +1,68 @@
+#window.campaign-job { width: 650px; height: 480px; font-size: 13px; }
+#job-content, #job-workspace { flex-grow: 1; flex-basis: 0; min-height: 0; overflow: hidden; }
+#job-reference, #job-editor, #job-actions, #job-status { flex-shrink: 0; }
+#job-workspace { flex-direction: row; }
+.job-finished #job-actions, .job-finished #job-status { display: none; }
+.job-result { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 2px 5px; }
+.job-result Button { min-height: 24px; }
+.document-scroll { flex: 3 1 0; min-width: 0; }
+.document-policy { flex: 2 1 0; min-width: 0; align-self: flex-start; }
+.document-policy .job-copy { font-size: 12px; }
+.document-hint { background-color: #fff3bb; }
+.sheet-header, .sheet-rows { padding: 0 3px; }
+.sheet-editor Button { min-height: 21px; margin: 1px 3px; padding: 1px 7px; }
+.sheet-editor Label { white-space: normal; }
+#job-actions { flex-direction: row; flex-wrap: wrap; justify-content: center; margin-top: 3px; }
+#job-actions Button { min-width: 80px; min-height: 23px; margin: 2px 3px; padding: 2px 8px; white-space: normal; }
+#job-status, .job-inset, .job-copy, .job-notice {
+    white-space: normal; padding: 4px 6px; margin: 2px;
+    border-width: 1px; border-color: #808080 #ffffff #ffffff #808080;
+}
+#job-status { min-height: 21px; }
+#job-status.job-error, .job-error { color: #a00000; }
+.job-heading { -unity-font-style: bold; font-size: 17px; white-space: normal; padding: 5px; }
+.job-copy, .job-inset { background-color: #ffffff; }
+.job-notice { background-color: #fff3bb; color: #533600; }
+.job-toolbar, .job-columns, .job-grid { flex-direction: row; }
+.job-columns > .job-inset { flex: 1 1 0; min-width: 0; }
+.job-grid { flex-wrap: wrap; }
+.job-grid Button { flex-basis: 46%; flex-grow: 1; }
+.job-table { flex-direction: row; }
+.job-table > * { flex: 1 1 0; min-width: 0; height: 21px; min-height: 21px; margin: 0; padding: 0 2px; -unity-text-align: middle-center; border-width: 1px; border-color: #999999; }
+.job-table > Label { background-color: white; }
+.job-table > .job-table-head { background-color: #d4d0c8; -unity-font-style: bold; }
+.job-wrap { white-space: normal; }
+.document-field { padding: 1px 0; border-bottom-width: 1px; border-bottom-color: #b0b0b0; }
+.document-field Button { min-height: 21px; margin: 1px 2px; }
+.document-field .document-redacted { background-color: #111111; color: white; }
+.network-graph { height: 185px; background-color: #101810; margin: 2px; }
+.network-node { position: absolute; width: 30px; height: 21px; margin: 0; margin-left: -15px; margin-top: -10px; padding: 0; }
+.network-capacity { position: absolute; width: 22px; height: 14px; margin: 0; padding: 0; font-size: 10px; background-color: #1d3325; color: #effff1; -unity-text-align: middle-center; }
+.network-capacity-alert { color: white; background-color: #802020; }
+.network-node:disabled { background-color: #b8c2ba; opacity: 1; }
+.network-links { flex-direction: row; flex-wrap: wrap; }
+.network-links > Label { width: 33%; white-space: normal; }
+.submission-option { min-height: 39px; white-space: normal; -unity-text-align: middle-left; }
+#window.submission-job { width: 690px; height: 490px; }
+.submission-job #job-reference { margin-bottom: 3px; }
+.submission-job #job-workspace { margin: 0 2px; }
+.submission-count { -unity-font-style: bold; margin: 1px 5px 3px; }
+.submission-documents, .submission-quality {
+    flex: 1 1 0; min-width: 0; margin: 0 2px; padding: 3px;
+    background-color: #ffffff; border-width: 1px; border-color: #808080 #ffffff #ffffff #808080;
+}
+.submission-quality { flex-grow: 1.16; background-color: #fff9db; }
+.submission-heading { font-size: 13px; -unity-font-style: bold; flex-shrink: 0; white-space: normal; margin: 2px 3px; }
+.submission-list { flex: 1 1 0; min-height: 0; }
+.submission-job .submission-option { flex-shrink: 0; height: auto; margin: 1px; padding: 3px; font-size: 11px; }
+.submission-quality .submission-option { min-height: 30px; padding: 1px 3px; }
+.submission-note, .submission-error { font-size: 11px; white-space: normal; flex-shrink: 0; margin: 1px 3px 3px; }
+.submission-error { color: #a00000; }
+.submission-review { flex-shrink: 0; margin-top: 4px; padding: 2px; border-top-width: 1px; border-top-color: #9c853d; }
+.submission-review Button { min-height: 21px; margin: 1px 2px; padding: 1px 5px; }
+.job-slot { height: 31px; }
+.job-match { color: #006600; }
+.job-code { font-size: 18px; padding: 3px 8px; -unity-font-definition: url("/Assets/TextMesh Pro/Resources/Fonts & Materials/Perfect DOS VGA 437.ttf"); }
+.campaign-job Button.selected { background-color: #000080; color: white; }
+.campaign-job Button:hover:enabled { border-top-color: #ffffff; border-left-color: #ffffff; }
+.campaign-job Button:active { border-top-color: #404040; border-left-color: #404040; }

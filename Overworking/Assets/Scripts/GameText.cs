@@ -35,12 +35,13 @@ public static class GameText
         { "Install", "Установить" },
         { "Installed", "Установлено" },
         { "Buy...", "Купить…" },
-        { "Professional antivirus protection.", "Профессиональная антивирусная защита." },
-        { "Free antivirus. No license required.", "Бесплатный антивирус без лицензии." },
-        { "Block unwanted advertisements.", "Блокирует нежелательную рекламу." },
+        { "Professional antivirus. Detects and removes most known threats.", "Профессиональный антивирус. Обнаруживает и удаляет большинство известных угроз." },
+        { "Free comprehensive computer protection. Fast scanning and automatic threat removal.", "Бесплатная комплексная защита компьютера. Быстрое сканирование и автоматическое устранение угроз." },
+        { "Reduces the frequency of intrusive advertisements. Compatible with CoolOS 98.", "Уменьшает частоту появления навязчивых рекламных окон. Совместим с CoolOS 98." },
         { "Restore corrupted documents.", "Восстанавливает повреждённые документы." },
-        { "Improve system performance.", "Ускоряет работу системы." },
-        { "Download 128 MB of additional RAM!", "Скачайте ещё 128 МБ оперативной памяти!" },
+        { "Decode hashes produced by HashCat.", "Расшифровывает хэши из HashCat." },
+        { "Frees up memory and improves system stability.", "Освобождает оперативную память и повышает стабильность работы системы." },
+        { "Running out of memory? Download an additional 128 MB absolutely free!", "Недостаточно оперативной памяти? Загрузите дополнительные 128 МБ совершенно бесплатно!" },
         { "INBOX", "ВХОДЯЩИЕ" },
         { "OUTGOING", "ИСХОДЯЩИЕ" },
         { "Show or hide message list", "Показать или скрыть список писем" },
@@ -218,6 +219,8 @@ public static class GameText
         { "Start scan ({0}s)", "Проверить ({0} с)" },
         { "{0} application(s) available.", "Доступно программ: {0}." },
     };
+
+    public static string Choose(string english, string russian) => Russian ? russian : english;
 
     public static string Get(string english) =>
         Russian && english != null && Translations.TryGetValue(english, out var value) ? value : english;

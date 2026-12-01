@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3b6c5d599c624146a8354ae403f3869, type: 3}
+  m_Name: Mail8_RU
+  m_EditorClassIdentifier:
+  senderName: "Отдел кадров"
+  subject: "Для внешней публикации"
+  bodyText: "Скачайте ConfidentialDocument.exe и подготовьте публичный и партнёрский документы. Нажимайте на значения, чтобы скрыть их. Соблюдайте регламент и оставьте обязательные поля. После первой публикации юристы могут обновить правила. Отправьте код утверждения в отдел кадров."

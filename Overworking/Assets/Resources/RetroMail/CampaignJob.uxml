@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Chrome.uss"/>
+    <Style src="CampaignJob.uss"/>
+    <ui:VisualElement name="window" class="campaign-job">
+        <ui:VisualElement name="titlebar">
+            <ui:Label name="title"/>
+            <ui:Button name="close" text="×"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="job-reference"/>
+        <ui:ScrollView name="job-content" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto"/>
+        <ui:VisualElement name="job-workspace"/>
+        <ui:VisualElement name="job-editor"/>
+        <ui:VisualElement name="job-actions"/>
+        <ui:Label name="job-status"/>
+    </ui:VisualElement>
+</ui:UXML>

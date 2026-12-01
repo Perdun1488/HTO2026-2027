@@ -1,0 +1,9 @@
+#window.system-utility { width: 300px; height: 150px; font-size: 13px; }
+#window.system-utility.optimizer { height: 180px; }
+.utility-body { padding: 7px; flex-grow: 1; }
+.utility-body Label { white-space: normal; }
+#utility-detail { -unity-font-style: bold; margin-bottom: 5px; }
+#utility-progress { height: 20px; margin: 3px 0 6px; }
+#utility-progress .unity-progress-bar__progress { background-color: #22734d; }
+#utility-action { align-self: flex-start; min-height: 24px; padding: 1px 7px; margin: 3px 0; }
+#utility-status { margin-top: 4px; }

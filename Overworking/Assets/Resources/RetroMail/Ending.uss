@@ -1,0 +1,22 @@
+#ending { flex-grow: 1; justify-content: center; align-items: center; background-color: #111013; color: #f2dbb8; }
+#ending-card {
+    width: 600px; max-width: 90%; padding: 26px 32px;
+    background-color: #191619; border-width: 1px; border-color: #ba8b60;
+}
+#ending-brand {
+    -unity-font-definition: url("/Assets/TextMesh Pro/Resources/Fonts & Materials/Perfect DOS VGA 437.ttf");
+    font-size: 38px; color: #f6ddac; -unity-text-align: middle-center;
+    border-bottom-width: 1px; border-bottom-color: #ba8b60; padding-bottom: 12px; margin-bottom: 12px;
+}
+#ending-number { font-size: 13px; -unity-text-align: middle-center; color: #dab88d; }
+#ending-title { font-size: 28px; -unity-font-style: bold; margin: 8px 0 10px; white-space: normal; }
+#ending-title.ending-negative { color: #e18076; }
+#ending-title.ending-secret { color: #b6cc80; }
+#ending-story { font-size: 16px; white-space: normal; margin-bottom: 16px; }
+#ending-stats { border-width: 1px; border-color: #ba8b60; padding: 3px 10px; }
+.ending-stat { flex-direction: row; justify-content: space-between; padding: 4px 0; border-bottom-width: 1px; border-bottom-color: #46372f; font-size: 14px; }
+#ending-menu {
+    padding: 8px 12px; margin: 18px 0 0; border-width: 1px; border-color: #ba8b60;
+    border-radius: 0; background-color: #292126; color: #f2dbb8; font-size: 15px;
+}
+#ending-menu:hover { background-color: #3e302b; }

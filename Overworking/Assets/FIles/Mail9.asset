@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3b6c5d599c624146a8354ae403f3869, type: 3}
+  m_Name: Mail9
+  m_EditorClassIdentifier:
+  availableAtStart: 0
+  attachmentPrefab: {fileID: 2179055162631485075, guid: 32ff974fe33160c778d402260ec82bc2, type: 3}
+  additionalAttachments: []
+  russianVersion: {fileID: 11400000, guid: 8bfd3cf6d3ba8751eab80cec6a380954, type: 2}
+  senderName: HR Department
+  subject: "Servers out of reach"
+  bodyText: "Download NetworkRepair.exe and restore PC access to S1 and S2. Build both routes without exceeding any shared link's capacity. Repeat diagnostics after the outage and send the final code to HR Department."

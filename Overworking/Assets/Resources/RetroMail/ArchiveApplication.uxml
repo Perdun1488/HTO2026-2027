@@ -3,8 +3,14 @@
     <Style src="ArchiveApps.uss"/>
     <ui:VisualElement name="window" class="password-window">
         <ui:VisualElement name="titlebar"><ui:Label name="title"/><ui:Button name="close" text="×"/></ui:VisualElement>
-        <ui:Label class="prompt" text="Archive is password protected."/>
-        <ui:TextField name="input" is-password-field="true"/>
-        <ui:Label name="result" class="error"/>
+        <ui:VisualElement name="archive-password">
+            <ui:Label class="prompt" text="Archive is password protected."/>
+            <ui:TextField name="input" is-password-field="true"/>
+            <ui:VisualElement style="flex-direction: row;"><ui:Button name="paste-key"/><ui:Button name="unlock"/></ui:VisualElement>
+            <ui:Label name="result" class="error"/>
+        </ui:VisualElement>
+        <ui:ScrollView name="vault" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden" style="display: none;">
+            <ui:VisualElement name="evidence-files"/>
+        </ui:ScrollView>
     </ui:VisualElement>
 </ui:UXML>

@@ -1,0 +1,43 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DesktopShell.uss"/>
+    <ui:VisualElement name="outside" class="desktop-cover" style="display: none;"/>
+    <ui:VisualElement name="taskbar">
+        <ui:Button name="start"/>
+        <ui:VisualElement class="task-divider"/>
+        <ui:VisualElement name="running-apps"/>
+        <ui:VisualElement name="task-tray">
+            <ui:Button name="mail-indicator"/>
+            <ui:Image name="task-network" class="tray-icon"/>
+            <ui:Button name="memory-indicator"/>
+            <ui:Label name="task-balance"/>
+            <ui:Label name="task-clock"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="start-menu" class="shell-menu">
+        <ui:VisualElement name="start-brand"><ui:Label name="os-name"/></ui:VisualElement>
+        <ui:VisualElement class="start-items">
+            <ui:Button name="programs"/>
+            <ui:Button name="mail"/>
+            <ui:Button name="store"/>
+            <ui:Button name="help"/>
+            <ui:VisualElement class="menu-divider"/>
+            <ui:Button name="menu-exit"/>
+            <ui:Button name="shutdown"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="program-menu" class="shell-menu">
+        <ui:ScrollView vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="task-overflow" class="shell-menu" style="display: none;">
+        <ui:ScrollView vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="system-toast" style="display: none;">
+        <ui:Label name="toast-title"/><ui:Label name="toast-message"/><ui:Button name="toast-store"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="desktop-modal" class="desktop-cover">
+        <ui:VisualElement name="desktop-confirm">
+            <ui:Label name="modal-title"/><ui:Label name="modal-text"/><ui:VisualElement name="modal-actions"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:Label name="task-tooltip" picking-mode="Ignore" style="display: none;"/>
+</ui:UXML>

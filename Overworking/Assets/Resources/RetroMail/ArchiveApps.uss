@@ -4,13 +4,52 @@
 .error { color: rgb(145,0,0); margin-left: 5px; font-size: 13px; }
 #window.console-window { width: 460px; height: 295px; }
 .terminal { flex-grow: 1; flex-direction: row; background-color: rgb(16,23,21); color: rgb(191,225,204); padding: 8px;
-    -unity-font-definition: url("/Assets/TextMesh Pro/Resources/Fonts & Materials/Perfect DOS VGA 437.ttf"); }
+    -unity-font-definition: url("/Assets/TextMesh Pro/Fonts/LiberationSans.ttf"); }
+.brand, .bit { -unity-font-definition: url("/Assets/TextMesh Pro/Resources/Fonts & Materials/Perfect DOS VGA 437.ttf"); }
 .instructions { width: 40%; padding-right: 8px; }
 .instructions Label { white-space: normal; font-size: 14px; margin-bottom: 3px; }
 .brand { color: white; }
-.board { flex-grow: 1; flex-basis: 0; min-width: 0; border-width: 1px; border-color: rgb(135,158,143); padding: 5px; }
-#log { flex-grow: 1; min-height: 0; }
+.console-window .terminal { min-height: 0; flex-basis: 0; }
+.board { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 0; border-width: 1px; border-color: rgb(135,158,143); padding: 5px; }
+#log { flex-grow: 1; flex-basis: 0; min-height: 0; }
 #status { white-space: normal; font-size: 13px; }
 #digits { flex-direction: row; justify-content: center; padding: 4px 0; background-color: rgb(54,68,60); }
 .bit { width: 14%; max-width: 26px; height: 23px; margin: 0 1px; border-width: 1px; border-color: rgb(117,141,125); background-color: rgb(15,23,19); color: white; -unity-text-align: middle-center; }
 #digits:focus .next { border-color: rgb(213,247,212); }
+
+.terminal .terminal-button {
+    align-self: flex-start; min-height: 25px; margin: 3px 0; padding: 2px 7px;
+    border-width: 1px; border-color: #778d7d; background-color: #182c23; color: #c7ebd3;
+    -unity-font-definition: url("RobotoMono-Regular.ttf"); font-size: 12px; white-space: normal;
+}
+.terminal .terminal-button:hover { background-color: #294838; border-color: #b7d8bd; }
+.terminal .terminal-button:active { background-color: #102019; border-color: #587363; color: #f0fff3; }
+.terminal .terminal-button:disabled { background-color: #17201c; border-color: #425348; color: #819589; }
+.instructions #key-hint { font-size: 12px; color: #a8cbbb; margin-top: 4px; }
+
+#window.solver-window { width: 390px; height: 234px; }
+.solver { flex-direction: column; }
+.solver .brand { height: 20px; margin: 0 0 5px 0; flex-shrink: 0; }
+#hash-prompt, #solver-status { white-space: normal; font-size: 13px; flex-shrink: 0; }
+#hash-prompt { height: 18px; margin: 0; }
+#hash-input { height: 40px; margin: 3px 0 2px; flex-shrink: 0; }
+#hash-input .unity-text-field__input {
+    padding: 4px 7px; color: #c7ebd3; font-size: 14px; -unity-text-align: middle-left;
+    border-width: 1px; border-color: #778d7d; border-radius: 0;
+}
+#hash-input .unity-text-field__input:focus { border-color: #c7ebd3; }
+.solver-actions { min-height: 33px; flex-direction: row; align-items: center; flex-shrink: 0; }
+.solver-actions .terminal-button { margin-right: 6px; }
+#solver-status { min-height: 26px; margin: 4px 0 0; padding-top: 4px; border-top-width: 1px; border-top-color: #526c5d; }
+#solver-password { -unity-font-definition: url("/Assets/TextMesh Pro/Resources/Fonts & Materials/Perfect DOS VGA 437.ttf"); margin-right: 9px; }
+
+#window.archive-vault { width: 310px; height: 189px; }
+#vault { flex-grow: 1; min-height: 0; background-color: #fff; }
+#evidence-files { padding: 3px; }
+#evidence-files .archive-file {
+    flex-direction: row; align-items: center; min-height: 28px; margin: 0 0 2px;
+    padding: 0 3px; background-color: white; border-width: 1px; border-color: #d1d1d1;
+}
+#evidence-files .archive-file:hover, #evidence-files .archive-file:focus { background-color: #000080; color: white; }
+.archive-file-icon { width: 18px; height: 18px; margin-right: 5px; flex-shrink: 0; }
+.archive-file Label { font-size: 13px; }

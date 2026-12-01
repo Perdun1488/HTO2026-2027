@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Chrome.uss"/>
+    <Style src="ArchiveApps.uss"/>
+    <ui:VisualElement name="window" class="solver-window">
+        <ui:VisualElement name="titlebar"><ui:Label name="title"/><ui:Button name="close" text="×"/></ui:VisualElement>
+        <ui:VisualElement class="terminal solver">
+            <ui:Label class="brand" text="HASHSOLVER V1.0"/>
+            <ui:Label name="hash-prompt"/>
+            <ui:TextField name="hash-input" max-length="16"/>
+            <ui:VisualElement class="solver-actions">
+                <ui:Button name="paste-hash" class="terminal-button"/>
+                <ui:Button name="decode" class="terminal-button"/>
+            </ui:VisualElement>
+            <ui:Label name="solver-status"/>
+            <ui:VisualElement class="solver-actions">
+                <ui:Label name="solver-password"/>
+                <ui:Button name="copy-password" class="terminal-button"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

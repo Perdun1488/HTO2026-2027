@@ -29,5 +29,5 @@ MonoBehaviour:
     the attached file, open it to make sure it's not corrupted by the Matrix, and
     write content it to your reply. \r\n\r\nWe believe in you. Don't let us down.\r\n\r\nBest
     regards,\r\nThe HR Department."
-  senderIcon: {fileID: 21300000, guid: 2b9bf8ec5d54fe249ac9e20979ccd42c, type: 3}
+  senderIcon: {fileID: 0}
   attachmentIcon: {fileID: 0}

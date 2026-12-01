@@ -4,9 +4,9 @@
         <ui:VisualElement name="titlebar"><ui:Label name="title" text="Mail"/><ui:Button name="close" text="×"/></ui:VisualElement>
         <ui:VisualElement class="workspace">
             <ui:VisualElement class="rail">
-                <ui:Button name="menu" text="≡" tooltip="Show or hide message list"/>
-                <ui:Button name="inboxTab" text="✉" tooltip="Inbox"/>
-                <ui:Button name="composeTab" text="▷" tooltip="Compose message"/>
+                <ui:Button name="menu" text="=" tooltip="Show or hide message list"/>
+                <ui:Button name="inboxTab" text="&lt;" tooltip="Inbox"/>
+                <ui:Button name="composeTab" text="&gt;" tooltip="Compose message"/>
             </ui:VisualElement>
             <ui:VisualElement name="inbox">
                 <ui:VisualElement name="mailbox">
@@ -24,7 +24,8 @@
                 <ui:Label class="folder-name" text="OUTGOING"/>
                 <ui:TextField name="to" label="To"/><ui:TextField name="topic" label="Subject"/>
                 <ui:TextField name="message" label="Message" multiline="true"/>
-                <ui:Button name="send" text="Send"/><ui:Label name="status"/>
+                <ui:VisualElement name="attach-list" style="display: none;"/>
+                <ui:VisualElement style="flex-direction: row; flex-wrap: wrap;"><ui:Button name="send" text="Send"/><ui:Button name="report-code"/><ui:Button name="attach-files" style="display: none;"/></ui:VisualElement><ui:Label name="status"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

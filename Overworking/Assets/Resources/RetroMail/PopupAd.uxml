@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Chrome.uss"/>
+    <Style src="PopupAd.uss"/>
+    <ui:VisualElement name="window" class="popup-ad">
+        <ui:VisualElement name="titlebar"><ui:Label name="title"/><ui:Button name="close" text="×"/></ui:VisualElement>
+        <ui:ScrollView class="ad-scroll" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden">
+            <ui:VisualElement class="ad-creative">
+                <ui:VisualElement class="ad-lead">
+                    <ui:Image name="ad-icon" picking-mode="Ignore"/>
+                    <ui:Label name="ad-headline"/>
+                </ui:VisualElement>
+                <ui:Label name="ad-copy"/>
+                <ui:Button name="ad-action"/>
+                <ui:Label name="ad-reply"/>
+            </ui:VisualElement>
+        </ui:ScrollView>
+        <ui:Label name="ad-timer"/>
+    </ui:VisualElement>
+</ui:UXML>

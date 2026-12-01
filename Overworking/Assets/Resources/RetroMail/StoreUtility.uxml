@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Chrome.uss"/>
+    <Style src="StoreUtility.uss"/>
+    <ui:VisualElement name="window" class="system-utility">
+        <ui:VisualElement name="titlebar"><ui:Label name="title"/><ui:Button name="close" text="×"/></ui:VisualElement>
+        <ui:VisualElement class="utility-body">
+            <ui:Label name="utility-detail"/>
+            <ui:ProgressBar name="utility-progress" low-value="0" high-value="100"/>
+            <ui:Button name="utility-action"/>
+            <ui:Label name="utility-status"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

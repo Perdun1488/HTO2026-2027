@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,7 +22,10 @@ public sealed class CrtSettingsPanel : MonoBehaviour
     private Texture2D artwork;
     private Font font;
     private RectTransform design, page;
-    private Vector2Int[] resolutions;
+    private static readonly Vector2Int[] resolutions = { new Vector2Int(1280,720), new Vector2Int(1920,1080) };
+    private static readonly FullScreenMode[] displayModes =
+        { FullScreenMode.ExclusiveFullScreen, FullScreenMode.FullScreenWindow, FullScreenMode.Windowed };
+    private static readonly int[] rates = { 0, 30, 60, 120, 144, -1 };
     private int tab;
 
     public void SetOwner(MainMenuController owner) => menu = owner;
@@ -43,9 +45,6 @@ public sealed class CrtSettingsPanel : MonoBehaviour
     private void OnEnable()
     {
         draft = WorkstationPreferences.Read();
-        resolutions = Screen.resolutions.Select(r => new Vector2Int(r.width,r.height))
-            .Concat(new[]{new Vector2Int(draft.width,draft.height), new Vector2Int(1280,720), new Vector2Int(1920,1080)})
-            .Where(r => r.x > 0 && r.y > 0).Distinct().OrderBy(r => r.x).ThenBy(r => r.y).ToArray();
         tab = 0;
         Draw();
     }
@@ -130,18 +129,22 @@ public sealed class CrtSettingsPanel : MonoBehaviour
         {
             case 0: GraphicsPage(); break;
             case 1:
-                Choice(305,L("Master volume","Общая громкость"),draft.volume+"%",d=>draft.volume=Mathf.Clamp(draft.volume+10*d,0,100));
+                SliderRow(301,L("Master volume","Общая громкость"),draft.volume,0,100,v=>draft.volume=v);
+                SliderRow(416,L("Environment","Окружение"),draft.environmentVolume,0,100,v=>draft.environmentVolume=v);
+                SliderRow(531,L("Interface","Интерфейс"),draft.interfaceVolume,0,100,v=>draft.interfaceVolume=v);
                 break;
             case 2:
-                Choice(305,L("Mouse sensitivity","Чувствительность"),draft.sensitivity+"%",d=>draft.sensitivity=Mathf.Clamp(draft.sensitivity+25*d,25,200));
-                Toggle(384,L("Invert mouse Y","Инверсия мыши по Y"),draft.invert,()=>draft.invert=!draft.invert);
+                SliderRow(301,L("Mouse sensitivity","Чувствительность"),draft.sensitivity,10,200,v=>draft.sensitivity=v);
+                Toggle(402,L("Invert mouse Y","Инверсия мыши по Y"),draft.invert,()=>draft.invert=!draft.invert);
+                Label(L("Click the monitor to use it. Middle-click to step away.",
+                    "Нажмите на монитор, чтобы сесть за ПК. Нажмите колесо, чтобы отойти."),555,449,627,90,25);
                 break;
             case 3:
                 Choice(305,L("Game language","Язык игры"),L("English","Русский"),d=>draft.russian=!draft.russian);
                 break;
         }
         Footer(267,762,190,L("<  Back","<  Назад"),menu.Back,false);
-        Footer(751,765,222,L("Defaults","По умолчанию"),()=>{draft=WorkstationPreferences.Defaults();Draw();},false);
+        Footer(751,765,222,L("Defaults","По умолчанию"),()=>{bool russian=draft.russian;draft=WorkstationPreferences.Defaults();draft.russian=russian;Draw();},false);
         Footer(1002,765,201,L("Apply","Применить"),()=>{draft.Commit();menu.RefreshLanguage();menu.Back();},true);
     }
 
@@ -154,12 +157,14 @@ public sealed class CrtSettingsPanel : MonoBehaviour
 
     private void GraphicsPage()
     {
-        Choice(288,L("Display mode","Режим экрана"),draft.fullscreen?L("Fullscreen","Полный экран"):L("Windowed","В окне"),d=>draft.fullscreen=!draft.fullscreen);
+        int mode = Array.IndexOf(displayModes,(FullScreenMode)draft.displayMode);
+        string[] captions = { L("Fullscreen","Полный экран"), L("Borderless","Без рамки"), L("Windowed","В окне") };
+        Choice(288,L("Display mode","Режим экрана"),captions[Mathf.Max(0,mode)],
+            d=>draft.displayMode=(int)displayModes[Cycle(mode,d,displayModes.Length)]);
         Choice(338,L("Resolution","Разрешение"),draft.width+" x "+draft.height,d=>{
             int i=Cycle(Array.IndexOf(resolutions,new Vector2Int(draft.width,draft.height)),d,resolutions.Length);
             draft.width=resolutions[i].x; draft.height=resolutions[i].y;
         });
-        int[] rates={0,30,60,90,120,144,165,240,-1};
         string rate=draft.frameRate==0?"VSync":draft.frameRate<0?L("Unlimited","Без лимита"):draft.frameRate+" FPS";
         Choice(389,L("Frame rate","Частота кадров"),rate,d=>draft.frameRate=rates[Cycle(Array.IndexOf(rates,draft.frameRate),d,rates.Length)]);
         Patch("Divider",550,451,636,6,new Rect(550,451,636,6));
@@ -168,14 +173,52 @@ public sealed class CrtSettingsPanel : MonoBehaviour
         string quality=names[Mathf.Clamp(draft.quality,0,names.Length-1)];
         if(draft.russian && translated.TryGetValue(quality,out var value)) quality=value;
         Choice(470,L("Graphics quality","Качество графики"),quality,d=>draft.quality=Cycle(draft.quality,d,names.Length));
-        Toggle(525,L("Shadows","Тени"),draft.shadows,()=>draft.shadows=!draft.shadows);
-        Toggle(566,"SSAO",draft.ssao,()=>draft.ssao=!draft.ssao);
-        Toggle(607,L("Post-processing","Постобработка"),draft.post,()=>draft.post=!draft.post);
-        Toggle(648,L("Bloom","Свечение"),draft.glow,()=>draft.glow=!draft.glow,draft.post);
-        Toggle(689,L("Film grain","Зернистость"),draft.grain,()=>draft.grain=!draft.grain,draft.post);
+        Toggle(518,L("Shadows","Тени"),draft.shadows,()=>draft.shadows=!draft.shadows);
+        Toggle(554,"SSAO",draft.ssao,()=>draft.ssao=!draft.ssao,draft.post);
+        Toggle(590,L("Post-processing","Постобработка"),draft.post,()=>draft.post=!draft.post);
+        Toggle(626,L("Bloom","Свечение"),draft.glow,()=>draft.glow=!draft.glow,draft.post);
+        Toggle(662,L("Film grain","Зернистость"),draft.grain,()=>draft.grain=!draft.grain,draft.post);
+        Toggle(698,L("Volumetric lighting","Объёмное освещение"),draft.volumetric,()=>draft.volumetric=!draft.volumetric);
     }
 
-    private static int Cycle(int index,int direction,int count) => (index+direction+count)%count;
+    private static int Cycle(int index,int direction,int count) => index < 0
+        ? (direction > 0 ? 0 : count - 1) : (index+direction+count)%count;
+
+    private void SliderRow(int y,string title,int value,int minimum,int maximum,Action<int> change)
+    {
+        Label(title,555,y,475,42,27);
+        var percent = Region("Value",1054,y,111,42).gameObject.AddComponent<Text>();
+        percent.font = font;
+        percent.fontSize = 25;
+        percent.color = Ink;
+        percent.alignment = TextAnchor.MiddleRight;
+        percent.raycastTarget = false;
+        var slider = Region(title+" slider",555,y+44,610,35).gameObject.AddComponent<Slider>();
+        var track = Region("Track",555,y+57,610,9).gameObject.AddComponent<Image>();
+        track.color = new Color32(92,62,47,255);
+        track.raycastTarget = false;
+        var trackArea = (RectTransform)new GameObject("Thumb area",typeof(RectTransform)).transform;
+        trackArea.SetParent(slider.transform,false);
+        trackArea.anchorMin = Vector2.zero; trackArea.anchorMax = Vector2.one;
+        trackArea.offsetMin = new Vector2(11,0); trackArea.offsetMax = new Vector2(-11,0);
+        var thumb = (RectTransform)new GameObject("Thumb",typeof(RectTransform)).transform;
+        thumb.SetParent(trackArea,false);
+        thumb.anchorMin = Vector2.zero;
+        thumb.anchorMax = Vector2.up;
+        thumb.sizeDelta = new Vector2(22,-6);
+        var face = thumb.gameObject.AddComponent<Image>();
+        face.color = Ink;
+        slider.gameObject.AddComponent<Image>().color = Color.clear;
+        slider.targetGraphic = face;
+        slider.handleRect = thumb;
+        slider.wholeNumbers = true;
+        slider.minValue = minimum;
+        slider.maxValue = maximum;
+        slider.SetValueWithoutNotify(Mathf.Clamp(value,minimum,maximum));
+        percent.text = slider.value+"%";
+        slider.onValueChanged.AddListener(v=>{percent.text=v+"%";change((int)v);});
+        slider.transform.SetAsLastSibling();
+    }
 
     private void Choice(int y,string title,string value,Action<int> change)
     {

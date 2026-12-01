@@ -18,6 +18,8 @@
 #address { font-size: 11px; }
 #reader { background-color: rgb(197,201,204); padding: 7px; }
 #compose { min-width: 0; }
+#attach-list { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; }
+#attach-list Toggle { margin: 0 5px 1px 1px; font-size: 11px; }
 .mail-card .identity { justify-content: center; height: 30px; }
 .mail-card .identity Label {
     margin: 0; padding: 0; height: 15px; min-height: 15px;

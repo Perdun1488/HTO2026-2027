@@ -7,9 +7,10 @@
             <ui:VisualElement class="instructions">
                 <ui:Label class="brand" text="HashCat V0.1"/>
                 <ui:Label text="Find the six-digit binary combination"/>
-                <ui:Label text="Use 0 or 1"/>
-                <ui:Label text="Press Enter to submit"/>
+                <ui:Label name="bit-hint" text="Use 0 or 1"/>
+                <ui:Label name="input-hint"/>
                 <ui:Label name="remaining" text="Current guesses remaining: 8"/>
+                <ui:Label name="key-hint"/>
             </ui:VisualElement>
             <ui:VisualElement class="board">
                 <ui:ScrollView name="log"><ui:Label name="result"/></ui:ScrollView>
@@ -22,6 +23,7 @@
                     <ui:Label class="bit" picking-mode="Ignore"/>
                     <ui:Label class="bit" picking-mode="Ignore"/>
                 </ui:VisualElement>
+                <ui:Button name="submit-bits" class="terminal-button" text="Enter"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

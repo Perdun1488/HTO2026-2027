@@ -6,6 +6,7 @@ public class FileSorterWindow : DesktopToolkitWindow
     private SortingSession session;
     private VisualElement files, folders;
     private Label ghost;
+    private Button copy;
     private int pointer = -1, dragged, round;
 
     public override void Setup(DesktopManager owner, WindowData data)
@@ -15,6 +16,7 @@ public class FileSorterWindow : DesktopToolkitWindow
         files = window.Q("files");
         folders = window.Q("folders");
         ghost = window.Q<Label>("ghost");
+        copy = AddReportCopy(window, () => session.Code);
         ghost.pickingMode = PickingMode.Ignore;
         window.RegisterCallback<PointerMoveEvent>(e => {
             if (e.pointerId == pointer) PositionGhost(e.position);
@@ -62,6 +64,7 @@ public class FileSorterWindow : DesktopToolkitWindow
         window.Q<Label>("rules").text = session.Round == 3 && session.Code == null ?
             GameText.Get("PRIVATE_ → Confidential     .exe / .scr / .bat → Quarantine") : "";
         window.Q("rules").style.display = session.Round == 3 && session.Code == null ? DisplayStyle.Flex : DisplayStyle.None;
+        copy.style.display = session.Code == null ? DisplayStyle.None : DisplayStyle.Flex;
         if (session.Code != null) return;
         for (int i = 0; i < 6; i++)
         {

@@ -9,11 +9,12 @@
     height: 24px; flex-shrink: 0; background-color: rgb(0,0,128);
     padding-left: 5px; padding-right: 3px;
 }
-#close {
+#close, #minimize {
     width: 18px; min-width: 18px; height: 18px; min-height: 18px;
     flex-shrink: 0; margin: 0; padding: 0;
     font-size: 13px; -unity-font-style: bold; -unity-text-align: middle-center;
 }
+#minimize { margin-right: 3px; }
 .row { height: 28px; flex-shrink: 0; margin-top: 2px; }
 #inboxTab, #composeTab {
     height: 22px; margin: 0 2px; padding: 0 8px; -unity-text-align: middle-center;

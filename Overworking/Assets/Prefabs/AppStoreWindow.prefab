@@ -52,30 +52,24 @@ MonoBehaviour:
   - shortcut: {fileID: 2179055162631485075, guid: 7c89f76477ed467dbc174a9f1857a770, type: 3}
     price: 1500
     category: Security
-    description: Professional antivirus protection.
-    consumesRam: 0
+    description: Professional antivirus. Detects and removes most known threats.
   - shortcut: {fileID: 2179055162631485075, guid: 190bb345b1ae4562aae18db6ae75b5ca, type: 3}
     price: 0
     category: Security
-    description: Free antivirus. No license required.
-    consumesRam: 0
+    description: Free comprehensive computer protection. Fast scanning and automatic threat removal.
   - shortcut: {fileID: 2179055162631485075, guid: bc8bb8bf5b6544f4815fcf8da20b241c, type: 3}
     price: 500
     category: Security
-    description: Block unwanted advertisements.
-    consumesRam: 0
-  - shortcut: {fileID: 2179055162631485075, guid: 5bd3f479a2e04cd09afae69e1efe5fa7, type: 3}
-    price: 300
-    category: Utilities
-    description: Restore corrupted documents.
-    consumesRam: 0
+    description: Reduces the frequency of intrusive advertisements. Compatible with CoolOS 98.
   - shortcut: {fileID: 2179055162631485075, guid: 67c0fe0d25bb45f2a4fe788b61e014f0, type: 3}
     price: 500
     category: Utilities
-    description: Improve system performance.
-    consumesRam: 0
+    description: Frees up memory and improves system stability.
   - shortcut: {fileID: 2179055162631485075, guid: f538cc984c7c4abba6765d10cc6bf7a2, type: 3}
     price: 0
     category: Utilities
-    description: Download 128 MB of additional RAM!
-    consumesRam: 1
+    description: Running out of memory? Download an additional 128 MB absolutely free!
+  - shortcut: {fileID: 2179055162631485075, guid: 34bec34ea845474bb8340f19d30625be, type: 3}
+    price: 1000
+    category: Utilities
+    description: Decode hashes produced by HashCat.
